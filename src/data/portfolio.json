@@ -1,0 +1,947 @@
+{
+  "es": {
+    "personal": {
+      "name": "Mateo Padilla Peña",
+      "role": "Full Stack Developer",
+      "bio": "Desarrollador Full Stack con más de 2 años de experiencia profesional (iniciando en 2024) creando aplicaciones web completas, escalables y de alto rendimiento. Con trayectoria en proyectos internacionales remotos para empresas en Estados Unidos y Argentina, dominando tanto el desarrollo frontend reactivo como arquitecturas backend robustas con NestJS, TypeScript, Python, Vue.js, Firebase y BigQuery.",
+      "email": "mateopadilla707@gmail.com",
+      "location": "Medellín, Colombia",
+      "phone": "+57 321 618 7473",
+      "linkedin": "linkedin.com/in/mateo-padilla-peña",
+      "github": "github.com/Mateo-Padilla-Pena",
+      "available": true
+    },
+    "about": {
+      "story": "Como Full Stack Developer, combino una sólida visión de arquitectura backend con la creación de interfaces de usuario modernas, intuitivas y fluidas. Mi experiencia incluye desde el diseño de microservicios y APIs RESTful de baja latencia hasta la construcción de componentes web modulares, integración de protocolos de identidad digital y motores analíticos en la nube.",
+      "skills": {
+        "backend": [
+          {
+            "name": "TypeScript",
+            "logo": "javascript"
+          },
+          {
+            "name": "NestJS",
+            "logo": "nestjs"
+          },
+          {
+            "name": "Python",
+            "logo": "python"
+          },
+          {
+            "name": "Express.js",
+            "logo": "expressjs"
+          },
+          {
+            "name": "Django",
+            "logo": "django"
+          }
+        ],
+        "frontend": [
+          {
+            "name": "Vue.js",
+            "logo": "vuejs"
+          },
+          {
+            "name": "Tailwind CSS",
+            "logo": "tailwindcss"
+          },
+          {
+            "name": "Vuetify",
+            "logo": "vuetify"
+          },
+          {
+            "name": "HTML5 / Modern CSS",
+            "logo": "html5"
+          },
+          {
+            "name": "JavaScript (ESNext)",
+            "logo": "javascript"
+          }
+        ],
+        "services": [
+          {
+            "name": "Google Cloud",
+            "logo": "googlecloud"
+          },
+          {
+            "name": "Cloud Firestore",
+            "logo": "firestore"
+          },
+          {
+            "name": "Firebase Auth & Storage",
+            "logo": "firebase"
+          },
+          {
+            "name": "BigQuery Analytics",
+            "logo": "bigquery"
+          },
+          {
+            "name": "SQL & Relational DBs",
+            "logo": "sql"
+          }
+        ]
+      }
+    },
+    "projects": [
+      {
+        "id": "01M76EPFY4NGQ9PZC54MADEF85",
+        "title": "Horus - Sistema de Gestión Veterinaria",
+        "sector": "Salud & Veterinaria",
+        "description": "Plataforma Full Stack SaaS integral de gestión clínica y operativa para centros veterinarios. Diseñada para centralizar historias clínicas de pacientes, agenda de citas en tiempo real, facturación e inventario farmacéutico automatizado.",
+        "tech": [
+          "NestJS",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "REST APIs",
+          "PostgreSQL"
+        ],
+        "image": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Digitalización 100% de expedientes y reducción del 40% en tiempos de consulta clínica"
+      },
+      {
+        "id": "01M76EPFYAZFETXPNEP87R6J1F",
+        "title": "Crypto Trivia & Rewards Mobile Backend",
+        "sector": "Web3 & Fintech",
+        "description": "Arquitectura de backend escalable para una aplicación móvil interactiva de preguntas sobre tecnología blockchain. Integra autenticación biométrica descentralizada con World App, procesamiento de micropagos y motor de puntuación en tiempo real.",
+        "tech": [
+          "NestJS",
+          "TypeScript",
+          "World App SDK",
+          "REST APIs",
+          "PostgreSQL",
+          "Redis"
+        ],
+        "image": "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Motor de autenticación biométrica y distribución instantánea de recompensas para miles de usuarios"
+      },
+      {
+        "id": "01M76EPFYASR329BBNEG0QVQMQ",
+        "title": "My Sales - Suite Comercial y Punto de Venta",
+        "sector": "Comercio & Retail",
+        "description": "Solución empresarial moderna para micro y medianas empresas. Centraliza la administración de catálogo, control de existencias en múltiples bodegas, analítica predictiva de ventas y reportes contables automatizados.",
+        "tech": [
+          "NestJS",
+          "Vue.js 3",
+          "Vuetify",
+          "TypeScript",
+          "REST APIs",
+          "Cloud SQL"
+        ],
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Automatización comercial integral reemplazando registros manuales en papel y hojas de cálculo"
+      },
+      {
+        "id": "01M76EPFYBKDYJKKSYB4ZKS4MZ",
+        "title": "ProServe - Plataforma de Agendamiento de Citas",
+        "sector": "Productividad & SaaS",
+        "description": "Plataforma SaaS integral de agendamiento online y gestión de citas para profesionales independientes (barberías, estilistas, terapeutas y centros de estética). Cuenta con calendario inteligente en tiempo real, link público de reservas 24/7, recordatorios automatizados y control de clientes e ingresos.",
+        "tech": [
+          "React",
+          "NestJS",
+          "PostgreSQL",
+          "Firebase Auth",
+          "Railway",
+          "Google Cloud"
+        ],
+        "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&h=420&fit=crop"
+        ],
+        "demo": "https://pro-serve-app.com/",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Automatización total de reservas y recordatorios, reduciendo drásticamente ausencias de clientes y optimizando la agenda diaria"
+      },
+      {
+        "id": "01M76EPFYBQW73HNQMJFK9146N",
+        "title": "Campaigns Manager - Automatización y Mensajería por WhatsApp",
+        "sector": "Marketing & Automatización",
+        "description": "Plataforma empresarial de comunicaciones masivas y confirmación de citas integrada con la API oficial de Meta Business (WhatsApp Cloud API). Diseñada con arquitectura serverless de alta concurrencia para envíos programados, flujos interactivos dinámicos y analítica de entrega.",
+        "tech": [
+          "Vue.js 3",
+          "Vuetify 3",
+          "AWS Lambda",
+          "DynamoDB",
+          "Meta Business API",
+          "Node.js"
+        ],
+        "image": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&h=420&fit=crop"
+        ],
+        "demo": "https://www.campaignsmanager.co/",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Procesamiento serverless de miles de notificaciones automáticas con 95% de tasa de apertura y reducción de costos operativos"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Boston Project LLC",
+        "position": "Full Stack Developer",
+        "period": "09/2024 – Actualidad",
+        "location": "Massachusetts, Estados Unidos (Remoto)",
+        "description": "Lidero el desarrollo y mantenimiento evolutivo de la plataforma central corporativa. Desarrollo módulos clave en frontend (Vue.js, Vuetify) y diseño la arquitectura backend con Firebase Firestore, Storage y BigQuery.",
+        "achievements": [
+          "Optimización de consultas analíticas complejas en BigQuery, reduciendo costos y tiempos de respuesta en un 35%",
+          "Implementación de arquitectura basada en componentes reactivos y tipado estricto con TypeScript",
+          "Gestión y estructuración segura de grandes volúmenes de datos en Firebase Cloud Storage",
+          "Adopción de estándares de calidad de código, revisión por pares y despliegue continuo"
+        ],
+        "id": "01M76EPFYBBM1VY30NTDG6SGYA"
+      },
+      {
+        "company": "Eclisse",
+        "position": "Backend Developer",
+        "period": "02/2025 – 05/2025",
+        "location": "Buenos Aires, Argentina (Remoto)",
+        "description": "Diseñé e implementé la arquitectura backend orientada a microservicios para la app móvil de trivia cripto. Responsable del flujo de autenticación, validación de transacciones y cálculo de puntajes.",
+        "achievements": [
+          "Diseño de APIs RESTful de baja latencia con NestJS y TypeScript para alta concurrencia",
+          "Integración de validación de identidad y pagos con el protocolo World App",
+          "Modelado de base de datos relacional optimizada para tablas de clasificación en vivo",
+          "Aseguramiento de consistencia transaccional en la liquidación de recompensas"
+        ],
+        "id": "01M76EPFYBWEZG3RAKEW623YEJ"
+      }
+    ],
+    "skills": {
+      "backend": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "NestJS",
+        "Express.js",
+        "Django",
+        "Node.js",
+        "AWS Lambda"
+      ],
+      "frontend": [
+        "Vue.js",
+        "React",
+        "Vuetify",
+        "Tailwind CSS",
+        "Bootstrap",
+        "HTML5 / Modern CSS"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Cloud Firestore",
+        "DynamoDB",
+        "BigQuery",
+        "Firebase Realtime DB",
+        "SQL"
+      ],
+      "cloud": [
+        "Google Cloud Platform",
+        "AWS Lambda",
+        "Firebase Services",
+        "Railway",
+        "Cloud Functions",
+        "Docker",
+        "Git / GitHub"
+      ]
+    },
+    "certifications": [
+      {
+        "id": "01M76EPFYB5SGZ57GT3E91TH2H",
+        "name": "Rest API (Intermediate)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Backend",
+        "description": "Evaluación de diseño e implementación de APIs RESTful, gestión de endpoints, códigos de estado HTTP y consumo eficiente de servicios.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYBQH1ZMMBDAT57T3Y8",
+        "name": "JavaScript (Intermediate)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Frontend",
+        "description": "Dominio de JavaScript moderno ES6+, asincronía (Promises, async/await), closures y patrones de diseño reactivos.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYC2ETRN9CZ1BGDHN2V",
+        "name": "Problem Solving (Basic)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Algoritmos",
+        "description": "Resolución de problemas de complejidad algorítmica, estructuras de datos fundamentales, optimización y análisis temporal.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYD5XPXP4A8Y17YA71T",
+        "name": "JavaScript (Basic)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Frontend",
+        "description": "Fundamentos de JavaScript, manipulación de flujo de ejecución, estructuras de datos y buenas prácticas de desarrollo.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDS7XNKQZZDD5ZWYW0",
+        "name": "Python (Basic)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Backend",
+        "description": "Programación en Python, manejo de colecciones nativas, programación orientada a objetos y scripting automatizado.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDT2RDWA9QPRZXKZEP",
+        "name": "Java Architecture & Programming",
+        "institution": "Edutin Academy",
+        "date": "2024",
+        "category": "Arquitectura",
+        "description": "Arquitectura de software con Java, patrones empresariales, concurrencia, diseño modular y POO avanzada.",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDHA1R27D2CY1JAC53",
+        "name": "Python Advanced Applications",
+        "institution": "Edutin Academy",
+        "date": "2024",
+        "category": "Backend",
+        "description": "Desarrollo de aplicaciones avanzadas con Python, APIs de alto rendimiento y arquitectura de servicios.",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDJ0T2XKQPZZEFYRGZ",
+        "name": "Django Enterprise Web Framework",
+        "institution": "OpenBootcamp",
+        "date": "2023",
+        "category": "Frameworks",
+        "description": "Desarrollo web corporativo con Django, ORM relacional, seguridad web, vistas basadas en clases y despliegue.",
+        "credentialUrl": "",
+        "document": "",
+        "image": ""
+      }
+    ],
+    "courses": [
+      {
+        "name": "Java Architecture & Programming",
+        "institution": "Edutin Academy",
+        "id": "01M76EPFYDQ1QXJGJVG2TZGK8Y"
+      },
+      {
+        "name": "Python Advanced Applications",
+        "institution": "Edutin Academy",
+        "id": "01M76EPFYE2AW9Q8A6AAA86DZF"
+      },
+      {
+        "name": "Django Enterprise Web Framework",
+        "institution": "OpenBootcamp",
+        "id": "01M76EPFYEKCGAJHKEDS9089TA"
+      }
+    ],
+    "languages": [
+      {
+        "name": "Español",
+        "level": "Nativo",
+        "percentage": 100,
+        "id": "01M76EPFYEZ9E9BEVQYDS80R7X"
+      },
+      {
+        "name": "Inglés",
+        "level": "B2 - Intermedio Avanzado (Profesional)",
+        "percentage": 75,
+        "id": "01M76EPFYEA62TKWYZK5DHVFBJ"
+      }
+    ],
+    "references": [
+      {
+        "name": "Sebastian Padilla",
+        "position": "Comerciante, Korintio",
+        "email": "sebastianpadilladuque@gmail.com",
+        "phone": "+57 320 6663177"
+      },
+      {
+        "name": "Sebastian Rua",
+        "position": "Ingeniero de Datos, Bancolombia",
+        "email": "ruasebas@gmail.com",
+        "phone": "+57 3162953650"
+      },
+      {
+        "name": "Julian Peña",
+        "position": "Docente cátedra de programación, Universidad Pascual Bravo",
+        "email": "julian.pena@pascualbravo.edu.co",
+        "phone": "+57 302 6005450"
+      }
+    ]
+  },
+  "en": {
+    "personal": {
+      "name": "Mateo Padilla Peña",
+      "role": "Full Stack Developer",
+      "bio": "Full Stack Developer with over 2 years of professional software engineering experience (starting in 2024), building end-to-end scalable, high-performance web applications. Experienced working remotely for international engineering teams across the US and Argentina, mastering responsive frontend engineering as well as resilient backend architectures using NestJS, TypeScript, Python, Vue.js, Firebase, and BigQuery.",
+      "email": "mateopadilla707@gmail.com",
+      "location": "Medellín, Colombia",
+      "phone": "+57 321 618 7473",
+      "linkedin": "linkedin.com/in/mateo-padilla-peña",
+      "github": "github.com/Mateo-Padilla-Pena",
+      "available": true
+    },
+    "about": {
+      "story": "As a Full Stack Developer, I unite rigorous backend software architecture with the craftsmanship of modern, responsive, and intuitive user interfaces. My journey covers everything from sub-second latency RESTful APIs and distributed microservices to reactive UI components, digital identity protocols, and cloud analytics.",
+      "skills": {
+        "backend": [
+          {
+            "name": "TypeScript",
+            "logo": "javascript"
+          },
+          {
+            "name": "NestJS",
+            "logo": "nestjs"
+          },
+          {
+            "name": "Python",
+            "logo": "python"
+          },
+          {
+            "name": "Express.js",
+            "logo": "expressjs"
+          },
+          {
+            "name": "Django",
+            "logo": "django"
+          }
+        ],
+        "frontend": [
+          {
+            "name": "Vue.js",
+            "logo": "vuejs"
+          },
+          {
+            "name": "Tailwind CSS",
+            "logo": "tailwindcss"
+          },
+          {
+            "name": "Vuetify",
+            "logo": "vuetify"
+          },
+          {
+            "name": "HTML5 / Modern CSS",
+            "logo": "html5"
+          },
+          {
+            "name": "JavaScript (ESNext)",
+            "logo": "javascript"
+          }
+        ],
+        "services": [
+          {
+            "name": "Google Cloud",
+            "logo": "googlecloud"
+          },
+          {
+            "name": "Cloud Firestore",
+            "logo": "firestore"
+          },
+          {
+            "name": "Firebase Auth & Storage",
+            "logo": "firebase"
+          },
+          {
+            "name": "BigQuery Analytics",
+            "logo": "bigquery"
+          },
+          {
+            "name": "SQL & Relational DBs",
+            "logo": "sql"
+          }
+        ]
+      }
+    },
+    "projects": [
+      {
+        "id": "01M76EPFY4NGQ9PZC54MADEF85",
+        "title": "Horus - Veterinary Practice Management System",
+        "sector": "Healthcare & Veterinary",
+        "description": "Comprehensive SaaS clinic operations platform designed for veterinary practices. Seamlessly orchestrates electronic health records, real-time appointment scheduling, billing, and automated pharmaceutical inventory.",
+        "tech": [
+          "NestJS",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "REST APIs",
+          "PostgreSQL"
+        ],
+        "image": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "100% digitization of clinical records and 40% reduction in patient consultation waiting time"
+      },
+      {
+        "id": "01M76EPFYAZFETXPNEP87R6J1F",
+        "title": "Crypto Trivia & Rewards Mobile Backend",
+        "sector": "Web3 & Fintech",
+        "description": "High-throughput backend architecture powering an interactive mobile blockchain quiz application. Integrated biometric decentralized identity via World App, cryptographic payment settlement, and real-time score ranking.",
+        "tech": [
+          "NestJS",
+          "TypeScript",
+          "World App SDK",
+          "REST APIs",
+          "PostgreSQL",
+          "Redis"
+        ],
+        "image": "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Biometric authentication and instant micro-reward distribution for thousands of active users"
+      },
+      {
+        "id": "01M76EPFYASR329BBNEG0QVQMQ",
+        "title": "My Sales - Commercial Suite & Point of Sale",
+        "sector": "Commerce & Retail",
+        "description": "Modern enterprise management platform tailored for growing businesses. Unifies catalog administration, multi-warehouse inventory monitoring, predictive sales telemetry, and automated fiscal reporting.",
+        "tech": [
+          "NestJS",
+          "Vue.js 3",
+          "Vuetify",
+          "TypeScript",
+          "REST APIs",
+          "Cloud SQL"
+        ],
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "End-to-end commercial automation replacing fragmented paper trails and manual spreadsheets"
+      },
+      {
+        "id": "01M76EPFYBKDYJKKSYB4ZKS4MZ",
+        "title": "ProServe - Appointment Scheduling & Practice Platform",
+        "sector": "Productivity & SaaS",
+        "description": "All-in-one SaaS appointment scheduling and client management platform for independent professionals (barbers, stylists, therapists, and aesthetic clinics). Features real-time smart calendaring, 24/7 public booking links, automated client reminders, and revenue tracking.",
+        "tech": [
+          "React",
+          "NestJS",
+          "PostgreSQL",
+          "Firebase Auth",
+          "Railway",
+          "Google Cloud"
+        ],
+        "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&h=420&fit=crop"
+        ],
+        "demo": "https://pro-serve-app.com/",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "End-to-end booking automation and smart reminders, eliminating client no-shows and maximizing schedule occupancy"
+      },
+      {
+        "id": "01M76EPFYBQW73HNQMJFK9146N",
+        "title": "Campaigns Manager - WhatsApp Communications & Automation Platform",
+        "sector": "Marketing & Automation",
+        "description": "Enterprise communications platform for automated mass broadcasting and appointment confirmations powered by the official Meta Business API (WhatsApp Cloud API). Built on an event-driven serverless architecture for high-volume delivery, dynamic conversation flows, and real-time delivery telemetry.",
+        "tech": [
+          "Vue.js 3",
+          "Vuetify 3",
+          "AWS Lambda",
+          "DynamoDB",
+          "Meta Business API",
+          "Node.js"
+        ],
+        "image": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&h=420&fit=crop"
+        ],
+        "demo": "https://www.campaignsmanager.co/",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Serverless handling of thousands of instant notifications and confirmations, driving 95% open rates while slashing manual communication overhead"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Boston Project LLC",
+        "position": "Full Stack Developer",
+        "period": "09/2024 – Present",
+        "location": "Massachusetts, United States (Remote)",
+        "description": "Leading full-stack engineering and iterative enhancements for the company's core platform. Developing scalable frontend interfaces in Vue.js/Vuetify and designing backend infrastructure with Firebase Firestore, Cloud Storage, and BigQuery.",
+        "achievements": [
+          "Optimized analytical BigQuery query execution, slashing latency and infrastructure costs by 35%",
+          "Architected reactive UI components with strict TypeScript typing and state normalization",
+          "Orchestrated cloud storage pipelines managing high volumes of unstructured data reliably",
+          "Established automated CI workflows, linting policies, and code review standards"
+        ],
+        "id": "01M76EPFYBBM1VY30NTDG6SGYA"
+      },
+      {
+        "company": "Eclisse",
+        "position": "Backend Developer",
+        "period": "02/2025 – 05/2025",
+        "location": "Buenos Aires, Argentina (Remote)",
+        "description": "Engineered the microservices backend infrastructure for a blockchain trivia mobile app. Spearheaded user authentication, fraud verification, and real-time leaderboard algorithms.",
+        "achievements": [
+          "Designed sub-second latency RESTful APIs in NestJS/TypeScript handling high peak concurrency",
+          "Integrated World App identity verification and programmatic payout disbursement",
+          "Modeled relational database schemas optimized for live scoring tables and transaction auditing",
+          "Guaranteed transactional consistency across concurrent reward distribution cycles"
+        ],
+        "id": "01M76EPFYBWEZG3RAKEW623YEJ"
+      }
+    ],
+    "skills": {
+      "backend": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "NestJS",
+        "Express.js",
+        "Django",
+        "Node.js",
+        "AWS Lambda"
+      ],
+      "frontend": [
+        "Vue.js",
+        "React",
+        "Vuetify",
+        "Tailwind CSS",
+        "Bootstrap",
+        "HTML5 / Modern CSS"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Cloud Firestore",
+        "DynamoDB",
+        "BigQuery",
+        "Firebase Realtime DB",
+        "SQL"
+      ],
+      "cloud": [
+        "Google Cloud Platform",
+        "AWS Lambda",
+        "Firebase Services",
+        "Railway",
+        "Cloud Functions",
+        "Docker",
+        "Git / GitHub"
+      ]
+    },
+    "certifications": [
+      {
+        "id": "01M76EPFYB5SGZ57GT3E91TH2H",
+        "name": "Rest API (Intermediate)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Backend",
+        "description": "Rigorous evaluation of RESTful API design, endpoint management, HTTP status codes, and efficient service integration.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYBQH1ZMMBDAT57T3Y8",
+        "name": "JavaScript (Intermediate)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Frontend",
+        "description": "Mastery of modern ES6+ JavaScript, asynchronous workflows (Promises, async/await), closures, and reactive design patterns.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYC2ETRN9CZ1BGDHN2V",
+        "name": "Problem Solving (Basic)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Algorithms",
+        "description": "Algorithmic problem solving, core data structures, performance optimization, and computational complexity analysis.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYD5XPXP4A8Y17YA71T",
+        "name": "JavaScript (Basic)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Frontend",
+        "description": "Core JavaScript fundamentals, execution flow control, data structures, and industry-standard coding practices.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDS7XNKQZZDD5ZWYW0",
+        "name": "Python (Basic)",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Backend",
+        "description": "Python engineering, native collection handling, object-oriented programming, and task automation scripts.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDT2RDWA9QPRZXKZEP",
+        "name": "Java Architecture & Programming",
+        "institution": "Edutin Academy",
+        "date": "2024",
+        "category": "Architecture",
+        "description": "Enterprise software architecture with Java, enterprise patterns, concurrency, modular design, and advanced OOP.",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDHA1R27D2CY1JAC53",
+        "name": "Python Advanced Applications",
+        "institution": "Edutin Academy",
+        "date": "2024",
+        "category": "Backend",
+        "description": "Advanced software development with Python, high-throughput APIs, and microservice communication architectures.",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "document": "",
+        "image": ""
+      },
+      {
+        "id": "01M76EPFYDJ0T2XKQPZZEFYRGZ",
+        "name": "Django Enterprise Web Framework",
+        "institution": "OpenBootcamp",
+        "date": "2023",
+        "category": "Frameworks",
+        "description": "Enterprise web development with Django, relational ORM, security best practices, class-based views, and deployment.",
+        "credentialUrl": "",
+        "document": "",
+        "image": ""
+      }
+    ],
+    "courses": [
+      {
+        "name": "Java Architecture & Programming",
+        "institution": "Edutin Academy",
+        "id": "01M76EPFYDQ1QXJGJVG2TZGK8Y"
+      },
+      {
+        "name": "Python Advanced Applications",
+        "institution": "Edutin Academy",
+        "id": "01M76EPFYE2AW9Q8A6AAA86DZF"
+      },
+      {
+        "name": "Django Enterprise Web Framework",
+        "institution": "OpenBootcamp",
+        "id": "01M76EPFYEKCGAJHKEDS9089TA"
+      }
+    ],
+    "languages": [
+      {
+        "name": "Spanish",
+        "level": "Native",
+        "percentage": 100,
+        "id": "01M76EPFYEZ9E9BEVQYDS80R7X"
+      },
+      {
+        "name": "English",
+        "level": "B2 - Upper Intermediate (Professional Working Proficiency)",
+        "percentage": 75,
+        "id": "01M76EPFYEA62TKWYZK5DHVFBJ"
+      }
+    ],
+    "references": [
+      {
+        "name": "Sebastian Padilla",
+        "position": "Merchant & Business Owner, Korintio",
+        "email": "sebastianpadilladuque@gmail.com",
+        "phone": "+57 320 6663177"
+      },
+      {
+        "name": "Sebastian Rua",
+        "position": "Data Engineer, Bancolombia",
+        "email": "ruasebas@gmail.com",
+        "phone": "+57 3162953650"
+      },
+      {
+        "name": "Julian Peña",
+        "position": "Programming Professor, Pascual Bravo University",
+        "email": "julian.pena@pascualbravo.edu.co",
+        "phone": "+57 302 6005450"
+      }
+    ]
+  },
+  "shared": {
+    "profilePhoto": "/avatar.jpg",
+    "projects": {
+      "01M76EPFY4NGQ9PZC54MADEF85": {
+        "image": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      },
+      "01M76EPFYAZFETXPNEP87R6J1F": {
+        "image": "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      },
+      "01M76EPFYASR329BBNEG0QVQMQ": {
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=700&h=420&fit=crop"
+        ],
+        "demo": "#",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      },
+      "01M76EPFYBKDYJKKSYB4ZKS4MZ": {
+        "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&h=420&fit=crop"
+        ],
+        "demo": "https://pro-serve-app.com/",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      },
+      "01M76EPFYBQW73HNQMJFK9146N": {
+        "image": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+        "coverImage": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=700&h=420&fit=crop",
+          "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&h=420&fit=crop"
+        ],
+        "demo": "https://www.campaignsmanager.co/",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      }
+    },
+    "certificates": {
+      "01M76EPFYB5SGZ57GT3E91TH2H": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://www.hackerrank.com/certificates/6027a42167fc"
+      },
+      "01M76EPFYBQH1ZMMBDAT57T3Y8": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://www.hackerrank.com/certificates/a6cbf390f779"
+      },
+      "01M76EPFYC2ETRN9CZ1BGDHN2V": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://www.hackerrank.com/certificates/45494f6f8742"
+      },
+      "01M76EPFYD5XPXP4A8Y17YA71T": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://www.hackerrank.com/certificates/cbe7198ba5cb"
+      },
+      "01M76EPFYDS7XNKQZZDD5ZWYW0": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://www.hackerrank.com/certificates/615469446337"
+      },
+      "01M76EPFYDT2RDWA9QPRZXKZEP": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://edutin.com/verificar/"
+      },
+      "01M76EPFYDHA1R27D2CY1JAC53": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://edutin.com/verificar/"
+      },
+      "01M76EPFYDJ0T2XKQPZZEFYRGZ": {
+        "document": "",
+        "image": "",
+        "credentialUrl": ""
+      },
+      "edutin-java": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://edutin.com/verificar/"
+      },
+      "edutin-python": {
+        "document": "",
+        "image": "",
+        "credentialUrl": "https://edutin.com/verificar/"
+      },
+      "openbootcamp-django": {
+        "document": "",
+        "image": "",
+        "credentialUrl": ""
+      }
+    }
+  }
+}
