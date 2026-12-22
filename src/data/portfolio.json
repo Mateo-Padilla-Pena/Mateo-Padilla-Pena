@@ -1,27 +1,534 @@
 {
   "es": {
+    "projects": [
+      {
+        "sector": "Salud & Automatización",
+        "title": "Campaigns Manager - Automatización WhatsApp",
+        "company": "Incodol & Neuromédica",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b"
+        ],
+        "impact": "En producción en instituciones de salud en Colombia como Incodol y Neuromédica",
+        "id": "01MAD31R629RPT9ATQH9XYQB73",
+        "demo": "https://campaignsmanager.co",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
+        "tech": [
+          "AWS",
+          "AWS Lambda",
+          "Meta Business API",
+          "TypeScript",
+          "Serverless",
+          "Node.js"
+        ],
+        "description": "Lideré el diseño y desarrollo end-to-end de una plataforma de comunicación masiva y confirmación automática de citas integrada con la API oficial de Meta Business. Implementé una infraestructura serverless diseñada para altos volúmenes de mensajes, envíos programados, flujos interactivos y trazabilidad de entregas.",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "ownership": "third_party"
+      },
+      {
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
+        "title": "Project Agenda (Tecnoglass)",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
+        "sector": "Manufactura & Enterprise",
+        "demo": "#",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339"
+        ],
+        "tech": [
+          "Vue.js",
+          "Vuetify",
+          "TypeScript",
+          "Firebase",
+          "BigQuery",
+          "REST APIs"
+        ],
+        "impact": "Plataforma empresarial clave para operación, producción y finanzas en Tecnoglass",
+        "id": "01MAD31R63H9T8NP114W1PYJFD",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "ownership": "third_party",
+        "description": "Contribuí activamente al desarrollo de software empresarial a medida para Tecnoglass, construyendo una plataforma interna para el seguimiento de procesos de producción y ensamblaje, gestión de compras internas, cotizaciones a clientes, procesos contables y proyecciones financieras y operativas.",
+        "company": "Tecnoglass"
+      },
+      {
+        "tech": [
+          "TypeScript",
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Node.js",
+          "PostgreSQL"
+        ],
+        "demo": "#",
+        "impact": "Digitalización de reservas en línea y gestión eficiente de agendas profesionales",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2F7a6a1fab-9b12-4b0e-ad7b-733f687e6118.png?alt=media"
+        ],
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
+        "sector": "SaaS & Agendamiento",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
+        "ownership": "third_party",
+        "description": "Plataforma de agendamiento de citas para profesionales donde publican sus servicios, ubicación y disponibilidad. Cada profesional cuenta con una página personalizada compartible en redes sociales o mensajería para que sus clientes reserven en línea.",
+        "company": "DishaLabs",
+        "title": "ProServe",
+        "id": "01MAD31R63Z7M21ZPRS6MJ4R44",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      },
+      {
+        "demo": "#",
+        "sector": "Startup & Producto Digital",
+        "tech": [
+          "Next.js",
+          "Tailwind CSS",
+          "TypeScript",
+          "React",
+          "SEO"
+        ],
+        "id": "01MAD31R63CBQ983WCZ7G590F7",
+        "impact": "Base digital de alto rendimiento y SEO para la presencia online de DishaLabs",
+        "images": [],
+        "ownership": "third_party",
+        "company": "DishaLabs",
+        "title": "DishaLabs Landing",
+        "coverImage": "",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "description": "Desarrollé la landing page para mi propia startup DishaLabs utilizando Next.js, enfocada en diseño responsivo, rendimiento, SEO y una experiencia de usuario moderna, escalable y mantenible.",
+        "image": ""
+      },
+      {
+        "title": "Facturación Electrónica e Inventario Mercado Libre",
+        "ownership": "third_party",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
+        "id": "01MAD6FQGJ2ZNDEKK33Y00248X",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "sector": "Importación & Ecommerce",
+        "company": "Korintio",
+        "impact": "Facturación electrónica automática y sincronización de inventario en tiempo real",
+        "tech": [
+          "NestJS",
+          "TypeScript",
+          "Mercado Libre API",
+          "PostgreSQL",
+          "Webhooks"
+        ],
+        "description": "Integración directa de la cuenta de Mercado Libre de Korintio con su sistema contable, automatizando todo el flujo postventa. Cada orden aprobada emite su factura electrónica al instante y actualiza el inventario en tiempo real, evitando sobreventas y errores de digitación.",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media"
+        ],
+        "demo": "https://disha-labs.com/",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media"
+      },
+      {
+        "title": "Compras en China y Analítica Comercial",
+        "sector": "Comercio Internacional & Ecommerce",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2F1d5abe03-247b-4701-846c-65d016e76600.webp?alt=media"
+        ],
+        "ownership": "third_party",
+        "impact": "Gestión centralizada de importaciones desde China y reportes de rentabilidad",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
+        "company": "Korintio",
+        "id": "01MAD6FQGKG2DEDS4DD8S5G7TB",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
+        "description": "Sistema integral para gestionar el abastecimiento internacional y la estrategia comercial de Korintio. Agiliza la búsqueda y cotización de proveedores en China para importación, mientras se conecta con la API de Mercado Libre para automatizar campañas promocionales y generar reportes de rentabilidad a medida.",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "Mercado Libre API",
+          "PostgreSQL"
+        ],
+        "demo": "https://disha-labs.com/"
+      },
+      {
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "ownership": "own",
+        "company": "DishaLabs",
+        "sector": "E-commerce & SaaS",
+        "title": "Administrador de Tiendas",
+        "id": "01MAD6FQGG7Z8HGV74G0D2FJV6",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2F1da7d04f-8f4a-448d-adcb-a346e9b89fbd.webp?alt=media"
+        ],
+        "impact": "Control centralizado multi-tienda, inventario por bodega y guías automáticas",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL",
+          "Tailwind CSS",
+          "REST APIs"
+        ],
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
+        "description": "Plataforma centralizada desarrollada por DishaLabs para administrar múltiples tiendas online de forma simultánea desde una única interfaz: métricas individuales o consolidadas, control de inventarios por bodega, pagos electrónicos, roles de equipo y generación de guías de envío directamente con transportadoras.",
+        "demo": "https://disha-labs.com/",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media"
+      },
+      {
+        "tech": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Firebase",
+          "Cloud Functions"
+        ],
+        "demo": "https://mateo-padilla-pena.web.app",
+        "ownership": "own",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497",
+        "impact": "",
+        "company": "",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497"
+        ],
+        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497",
+        "sector": "Marca Personal & Cloud",
+        "id": "01MAD31R6473STCWR064VGGFV2",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "title": "Web Portfolio",
+        "description": "Portafolio profesional interactivo donde presento mi experiencia laboral, proyectos, certificaciones y habilidades técnicas, respaldado por un panel de administración propio y API en Firebase Cloud Functions."
+      },
+      {
+        "impact": "Presencia digital a medida y exhibición interactiva de proyectos de diseño",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media"
+        ],
+        "description": "Desarrollo de un sitio web personalizado para presentar la marca personal y el trabajo profesional del diseñador gráfico Miguel Porras Ríos. Centraliza su presentación profesional y exhibe sus proyectos en un espacio propio, accesible y fácil de compartir.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
+        "sector": "Diseño Gráfico & Marca Personal",
+        "tech": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "React",
+          "SEO"
+        ],
+        "demo": "https://miguel-porras-rios.web.app",
+        "title": "Portafolio Digital – Miguel Porras Ríos",
+        "ownership": "third_party",
+        "company": "Miguel Porras Ríos",
+        "id": "01MAD6FQGK4XM9A7Y6ZE9YCQ4B",
+        "code": "https://github.com/Mateo-Padilla-Pena"
+      }
+    ],
+    "languages": [
+      {
+        "percentage": 100,
+        "id": "01M76EPFYEZ9E9BEVQYDS80R7X",
+        "level": "Nativo o bilingüe",
+        "name": "Español"
+      },
+      {
+        "level": "Competencia profesional completa",
+        "name": "Inglés",
+        "id": "01M76EPFYEA62TKWYZK5DHVFBJ",
+        "percentage": 90
+      }
+    ],
+    "skills": {
+      "database": [
+        "PostgreSQL",
+        "Cloud Firestore",
+        "DynamoDB",
+        "BigQuery",
+        "Firebase Realtime DB",
+        "SQL"
+      ],
+      "cloud": [
+        "Google Cloud Platform",
+        "AWS Lambda",
+        "Firebase Services",
+        "Railway",
+        "Cloud Functions",
+        "Docker",
+        "Git / GitHub"
+      ],
+      "backend": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "NestJS",
+        "Express.js",
+        "Django",
+        "Node.js",
+        "AWS Lambda"
+      ],
+      "frontend": [
+        "Vue.js",
+        "React",
+        "Vuetify",
+        "Tailwind CSS",
+        "Bootstrap",
+        "HTML5 / Modern CSS"
+      ]
+    },
+    "courses": [
+      {
+        "name": "Java Architecture & Programming",
+        "id": "01M76EPFYDQ1QXJGJVG2TZGK8Y",
+        "institution": "Edutin Academy"
+      },
+      {
+        "id": "01M76EPFYE2AW9Q8A6AAA86DZF",
+        "institution": "Edutin Academy",
+        "name": "Python Advanced Applications"
+      },
+      {
+        "id": "01M76EPFYEKCGAJHKEDS9089TA",
+        "name": "Django Enterprise Web Framework",
+        "institution": "OpenBootcamp"
+      }
+    ],
+    "personal": {
+      "name": "Mateo Padilla Peña",
+      "bio": "Desarrollador Full Stack con sólida experiencia en backend y una genuina pasión por el desarrollo de software. Impulsado por el aprendizaje continuo, me adapto rápidamente a nuevas herramientas y metodologías con foco en crear valor real en cada proyecto.",
+      "story": "Desarrollador Full Stack con sólida experiencia en backend y una genuina pasión por el desarrollo de software. Impulsado por el aprendizaje continuo, me adapto rápidamente a nuevas herramientas y metodologías con foco en crear valor real en cada proyecto.",
+      "linkedin": "linkedin.com/in/mateo-padilla-peña",
+      "github": "github.com/Mateo-Padilla-Pena",
+      "profilePhoto": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/profilePhoto%2F1797974237161_portfolio-image.jpeg?alt=media&token=5ff55a92-1b08-476d-b102-e879ead16f1a",
+      "phone": "+57 321 618 7473",
+      "role": "Full Stack Developer",
+      "available": true,
+      "email": "mateopadilla707@gmail.com",
+      "location": "Medellín, Antioquia, Colombia"
+    },
+    "certifications": [
+      {
+        "image": "",
+        "description": "Evaluación de diseño e implementación de APIs RESTful, gestión de endpoints, códigos de estado HTTP y consumo eficiente de servicios.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "name": "Rest API (Intermediate)",
+        "id": "01M76EPFYB5SGZ57GT3E91TH2H",
+        "date": "2024",
+        "category": "Backend",
+        "institution": "HackerRank",
+        "document": ""
+      },
+      {
+        "institution": "HackerRank",
+        "id": "01M76EPFYBQH1ZMMBDAT57T3Y8",
+        "name": "JavaScript (Intermediate)",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "description": "Dominio de JavaScript moderno ES6+, asincronía (Promises, async/await), closures y patrones de diseño reactivos.",
+        "date": "2024",
+        "category": "Frontend",
+        "image": "",
+        "document": ""
+      },
+      {
+        "institution": "HackerRank",
+        "name": "Problem Solving (Basic)",
+        "document": "",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "category": "Algoritmos",
+        "image": "",
+        "id": "01M76EPFYC2ETRN9CZ1BGDHN2V",
+        "description": "Resolución de problemas de complejidad algorítmica, estructuras de datos fundamentales, optimización y análisis temporal.",
+        "date": "2024"
+      },
+      {
+        "name": "JavaScript (Basic)",
+        "id": "01M76EPFYD5XPXP4A8Y17YA71T",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "institution": "HackerRank",
+        "date": "2024",
+        "category": "Frontend",
+        "image": "",
+        "document": "",
+        "description": "Fundamentos de JavaScript, manipulación de flujo de ejecución, estructuras de datos y buenas prácticas de desarrollo."
+      },
+      {
+        "document": "",
+        "image": "",
+        "institution": "HackerRank",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "category": "Backend",
+        "name": "Python (Basic)",
+        "date": "2024",
+        "description": "Programación en Python, manejo de colecciones nativas, programación orientada a objetos y scripting automatizado.",
+        "id": "01M76EPFYDS7XNKQZZDD5ZWYW0"
+      },
+      {
+        "name": "Java Architecture & Programming",
+        "institution": "Edutin Academy",
+        "id": "01M76EPFYDT2RDWA9QPRZXKZEP",
+        "date": "2024",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "image": "",
+        "document": "",
+        "description": "Arquitectura de software con Java, patrones empresariales, concurrencia, diseño modular y POO avanzada.",
+        "category": "Arquitectura"
+      },
+      {
+        "institution": "Edutin Academy",
+        "name": "Python Advanced Applications",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "id": "01M76EPFYDHA1R27D2CY1JAC53",
+        "date": "2024",
+        "document": "",
+        "description": "Desarrollo de aplicaciones avanzadas con Python, APIs de alto rendimiento y arquitectura de servicios.",
+        "image": "",
+        "category": "Backend"
+      },
+      {
+        "description": "Desarrollo web corporativo con Django, ORM relacional, seguridad web, vistas basadas en clases y despliegue.",
+        "credentialUrl": "",
+        "image": "",
+        "date": "2023",
+        "institution": "OpenBootcamp",
+        "id": "01M76EPFYDJ0T2XKQPZZEFYRGZ",
+        "document": "",
+        "name": "Django Enterprise Web Framework",
+        "category": "Frameworks"
+      }
+    ],
+    "references": [
+      {
+        "position": "Comerciante, Korintio",
+        "name": "Sebastian Padilla",
+        "email": "sebastianpadilladuque@gmail.com",
+        "phone": "+57 320 6663177"
+      },
+      {
+        "email": "ruasebas@gmail.com",
+        "position": "Ingeniero de Datos, Bancolombia",
+        "phone": "+57 3162953650",
+        "name": "Sebastian Rua"
+      },
+      {
+        "position": "Docente cátedra de programación, Universidad Pascual Bravo",
+        "name": "Julian Peña",
+        "phone": "+57 302 6005450",
+        "email": "julian.pena@pascualbravo.edu.co"
+      }
+    ],
+    "clients": [
+      {
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41S332AN4T8SXHM5W4F%2Flogo%2F1797951421532_097_.jpg?alt=media&token=0cc4dc75-f031-4938-9ca9-30c68216e7f0",
+        "website": "https://www.tecnoglass.com",
+        "name": "Tecnoglass",
+        "id": "01MAF2V41S332AN4T8SXHM5W4F"
+      },
+      {
+        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media",
+        "id": "01MAF2V41TWMXKKSGQC6MM6W60",
+        "name": "Korintio",
+        "website": "https://korintio.com/"
+      },
+      {
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41TFKTZ8YSVP7KXSYYJ%2Flogo%2F1797951499728_roombox_studio_logo.jpg?alt=media&token=4caebd71-0537-4025-b71b-b59e7673e9d7",
+        "id": "01MAF2V41TFKTZ8YSVP7KXSYYJ",
+        "website": "https://bostonprojectllc.com/",
+        "name": "Boston Project LLC"
+      },
+      {
+        "id": "01MAF2V41TEED5N90SGZXQXVMF",
+        "logo": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
+        "name": "DishaLabs",
+        "website": "https://disha-labs.com"
+      },
+      {
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41TDSVKKR8MJD4HE11H%2Flogo%2F1797951541305_4141.jpg?alt=media&token=e330e627-eba8-4066-b5f0-40c2fd4562c8",
+        "website": "https://incodol.com/",
+        "id": "01MAF2V41TDSVKKR8MJD4HE11H",
+        "name": "Incodol"
+      },
+      {
+        "name": "Neuromédica",
+        "id": "01MAF2V41TB36K2KYJ5HVPH298",
+        "website": "https://www.neuromedica.com.co/",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41TB36K2KYJ5HVPH298%2Flogo%2F1797951566458_8nMehekO_400x400.jpg?alt=media&token=d76c45f7-6b44-4067-adc3-d686bda78093"
+      },
+      {
+        "name": "Eclisse",
+        "website": "",
+        "id": "01MAF2V41T96NAYHHD72YPWBGK",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41T96NAYHHD72YPWBGK%2Flogo%2F1797951604852_1778556336435.jpg?alt=media&token=545741ff-3e82-471d-9fbd-071e4a9fbab6"
+      },
+      {
+        "website": "",
+        "name": "Miguel Porras Ríos",
+        "id": "01MAF2V41THVTP7MP43H3Q6HSS",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media"
+      }
+    ],
+    "experience": [
+      {
+        "location": "Estados Unidos (Remoto)",
+        "id": "01M76EPFYBBM1VY30NTDG6SGYA",
+        "company": "Boston Project LLC",
+        "period": "Sep 2024 – Actualidad",
+        "position": "Full Stack Developer",
+        "achievements": [
+          "Liderazgo técnico end-to-end en Campaigns Manager (WhatsApp / Meta Business API) desplegado en AWS Serverless para Incodol y Neuromédica",
+          "Desarrollo de plataforma empresarial interna (Project Agenda) para Tecnoglass cubriendo producción, compras, cotizaciones y proyecciones financieras",
+          "Diseño de arquitecturas escalables en la nube y soluciones backend/frontend con TypeScript, Vue.js, Vuetify, AWS y Firebase"
+        ],
+        "description": "Participo en el diseño y desarrollo de soluciones de software a medida para diversos clientes como Tecnoglass, Neuromédica, Incodol y una agencia de seguros en Estados Unidos. Mi experiencia abarca todo el ciclo de vida del software, desde arquitectura y desarrollo de funcionalidades hasta soluciones backend y cloud, asumiendo liderazgo técnico en varios proyectos."
+      },
+      {
+        "description": "Desarrollé el backend de una aplicación móvil de trivia sobre criptomonedas utilizando NestJS y TypeScript. Implementé la integración de APIs RESTful con World App, gestionando la autenticación de usuarios y el sistema de puntajes.",
+        "company": "Eclisse",
+        "position": "Backend Developer",
+        "id": "01M76EPFYBWEZG3RAKEW623YEJ",
+        "achievements": [
+          "Desarrollo de APIs RESTful de baja latencia con NestJS y TypeScript",
+          "Integración completa de autenticación y validación de usuarios con World App",
+          "Diseño e implementación del motor de puntajes y clasificación en tiempo real"
+        ],
+        "location": "Buenos Aires, Argentina (Remoto)",
+        "period": "Feb 2025 – May 2025"
+      }
+    ],
     "about": {
       "skills": {
+        "services": [
+          {
+            "logo": "googlecloud",
+            "name": "Google Cloud"
+          },
+          {
+            "logo": "firestore",
+            "name": "Cloud Firestore"
+          },
+          {
+            "name": "Firebase Auth & Storage",
+            "logo": "firebase"
+          },
+          {
+            "logo": "bigquery",
+            "name": "BigQuery Analytics"
+          },
+          {
+            "name": "SQL & Relational DBs",
+            "logo": "sql"
+          }
+        ],
         "frontend": [
           {
             "name": "Vue.js",
             "logo": "vuejs"
           },
           {
-            "name": "Tailwind CSS",
-            "logo": "tailwindcss"
+            "logo": "tailwindcss",
+            "name": "Tailwind CSS"
           },
           {
             "name": "Vuetify",
             "logo": "vuetify"
           },
           {
-            "logo": "html5",
-            "name": "HTML5 / Modern CSS"
+            "name": "HTML5 / Modern CSS",
+            "logo": "html5"
           },
           {
-            "logo": "javascript",
-            "name": "JavaScript (ESNext)"
+            "name": "JavaScript (ESNext)",
+            "logo": "javascript"
           }
         ],
         "backend": [
@@ -30,8 +537,8 @@
             "logo": "javascript"
           },
           {
-            "logo": "nestjs",
-            "name": "NestJS"
+            "name": "NestJS",
+            "logo": "nestjs"
           },
           {
             "logo": "python",
@@ -45,545 +552,150 @@
             "name": "Django",
             "logo": "django"
           }
-        ],
-        "services": [
-          {
-            "logo": "googlecloud",
-            "name": "Google Cloud"
-          },
-          {
-            "name": "Cloud Firestore",
-            "logo": "firestore"
-          },
-          {
-            "name": "Firebase Auth & Storage",
-            "logo": "firebase"
-          },
-          {
-            "name": "BigQuery Analytics",
-            "logo": "bigquery"
-          },
-          {
-            "name": "SQL & Relational DBs",
-            "logo": "sql"
-          }
         ]
       },
       "story": "Desarrollador Full Stack con sólida experiencia en backend y una genuina pasión por el desarrollo de software. Impulsado por el aprendizaje continuo, me adapto rápidamente a nuevas herramientas y metodologías con foco en crear valor real en cada proyecto."
-    },
+    }
+  },
+  "en": {
     "personal": {
-      "profilePhoto": "/avatar.jpg",
-      "bio": "Desarrollador Full Stack con sólida experiencia en backend y una genuina pasión por el desarrollo de software. Impulsado por el aprendizaje continuo, me adapto rápidamente a nuevas herramientas y metodologías con foco en crear valor real en cada proyecto.",
-      "email": "mateopadilla707@gmail.com",
-      "available": true,
-      "role": "Full Stack Developer",
-      "phone": "+57 321 618 7473",
+      "story": "Full-stack developer with strong backend experience and a genuine passion for software development. Driven by continuous learning, always seeking new things to expand my knowledge, refine my skills, and deliver better solutions. I adapt quickly to different tools and methodologies, focused on creating value in every project.",
+      "linkedin": "linkedin.com/in/mateo-padilla-peña",
       "github": "github.com/Mateo-Padilla-Pena",
-      "story": "Desarrollador Full Stack con sólida experiencia en backend y una genuina pasión por el desarrollo de software. Impulsado por el aprendizaje continuo, me adapto rápidamente a nuevas herramientas y metodologías con foco en crear valor real en cada proyecto.",
+      "phone": "+57 321 618 7473",
       "name": "Mateo Padilla Peña",
-      "location": "Medellín, Antioquia, Colombia",
-      "linkedin": "linkedin.com/in/mateo-padilla-peña"
+      "available": true,
+      "profilePhoto": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/profilePhoto%2F1797974237161_portfolio-image.jpeg?alt=media&token=5ff55a92-1b08-476d-b102-e879ead16f1a",
+      "email": "mateopadilla707@gmail.com",
+      "bio": "Full-stack developer with strong backend experience and a genuine passion for software development. Driven by continuous learning, always seeking new things to expand my knowledge, refine my skills, and deliver better solutions. I adapt quickly to different tools and methodologies, focused on creating value in every project.",
+      "role": "Full Stack Developer",
+      "location": "Medellín, Antioquia, Colombia"
     },
-    "projects": [
+    "references": [
       {
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b"
-        ],
-        "company": "Incodol & Neuromédica",
-        "ownership": "third_party",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "sector": "Salud & Automatización",
-        "tech": [
-          "AWS",
-          "AWS Lambda",
-          "Meta Business API",
-          "TypeScript",
-          "Serverless",
-          "Node.js"
-        ],
-        "id": "01MAD31R629RPT9ATQH9XYQB73",
-        "title": "Campaigns Manager - Automatización WhatsApp",
-        "demo": "https://campaignsmanager.co",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
-        "impact": "En producción en instituciones de salud en Colombia como Incodol y Neuromédica",
-        "description": "Lideré el diseño y desarrollo end-to-end de una plataforma de comunicación masiva y confirmación automática de citas integrada con la API oficial de Meta Business. Implementé una infraestructura serverless diseñada para altos volúmenes de mensajes, envíos programados, flujos interactivos y trazabilidad de entregas."
+        "position": "Merchant & Business Owner, Korintio",
+        "phone": "+57 320 6663177",
+        "name": "Sebastian Padilla",
+        "email": "sebastianpadilladuque@gmail.com"
       },
       {
-        "id": "01MAD31R63H9T8NP114W1PYJFD",
-        "tech": [
-          "Vue.js",
-          "Vuetify",
-          "TypeScript",
-          "Firebase",
-          "BigQuery",
-          "REST APIs"
-        ],
-        "ownership": "third_party",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "description": "Contribuí activamente al desarrollo de software empresarial a medida para Tecnoglass, construyendo una plataforma interna para el seguimiento de procesos de producción y ensamblaje, gestión de compras internas, cotizaciones a clientes, procesos contables y proyecciones financieras y operativas.",
-        "title": "Project Agenda (Tecnoglass)",
-        "impact": "Plataforma empresarial clave para operación, producción y finanzas en Tecnoglass",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
-        "company": "Tecnoglass",
-        "sector": "Manufactura & Enterprise",
-        "demo": "#",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339"
-        ],
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339"
+        "name": "Sebastian Rua",
+        "position": "Data Engineer, Bancolombia",
+        "phone": "+57 3162953650",
+        "email": "ruasebas@gmail.com"
       },
       {
-        "id": "01MAD31R63Z7M21ZPRS6MJ4R44",
-        "ownership": "third_party",
-        "demo": "#",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
-        "impact": "Digitalización de reservas en línea y gestión eficiente de agendas profesionales",
-        "description": "Plataforma de agendamiento de citas para profesionales donde publican sus servicios, ubicación y disponibilidad. Cada profesional cuenta con una página personalizada compartible en redes sociales o mensajería para que sus clientes reserven en línea.",
-        "company": "DishaLabs",
-        "tech": [
-          "TypeScript",
-          "Next.js",
-          "React",
-          "Tailwind CSS",
-          "Node.js",
-          "PostgreSQL"
-        ],
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2F7a6a1fab-9b12-4b0e-ad7b-733f687e6118.png?alt=media"
-        ],
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
-        "sector": "SaaS & Agendamiento",
-        "title": "ProServe"
-      },
-      {
-        "impact": "Base digital de alto rendimiento y SEO para la presencia online de DishaLabs",
-        "tech": [
-          "Next.js",
-          "Tailwind CSS",
-          "TypeScript",
-          "React",
-          "SEO"
-        ],
-        "company": "DishaLabs",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "title": "DishaLabs Landing",
-        "coverImage": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
-        "ownership": "third_party",
-        "sector": "Startup & Producto Digital",
-        "id": "01MAD31R63CBQ983WCZ7G590F7",
-        "description": "Desarrollé la landing page para mi propia startup DishaLabs utilizando Next.js, enfocada en diseño responsivo, rendimiento, SEO y una experiencia de usuario moderna, escalable y mantenible.",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63CBQ983WCZ7G590F7%2Fimages%2F1797889455064_Captura_de_pantalla_2026-12-21_164400.png?alt=media&token=19552bc3-3266-4bb1-a6e7-128dbf77c1e2",
-        "demo": "#",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63CBQ983WCZ7G590F7%2Fimages%2F1797889455064_Captura_de_pantalla_2026-12-21_164400.png?alt=media&token=19552bc3-3266-4bb1-a6e7-128dbf77c1e2"
-        ]
-      },
-      {
-        "sector": "Importación & Ecommerce",
-        "tech": [
-          "NestJS",
-          "TypeScript",
-          "Mercado Libre API",
-          "PostgreSQL",
-          "Webhooks"
-        ],
-        "id": "01MAD6FQGJ2ZNDEKK33Y00248X",
-        "ownership": "third_party",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "description": "Integración directa de la cuenta de Mercado Libre de Korintio con su sistema contable, automatizando todo el flujo postventa. Cada orden aprobada emite su factura electrónica al instante y actualiza el inventario en tiempo real, evitando sobreventas y errores de digitación.",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
-        "company": "Korintio",
-        "title": "Facturación Electrónica e Inventario Mercado Libre",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media"
-        ],
-        "impact": "Facturación electrónica automática y sincronización de inventario en tiempo real",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
-        "demo": "https://disha-labs.com/"
-      },
-      {
-        "title": "Compras en China y Analítica Comercial",
-        "id": "01MAD6FQGKG2DEDS4DD8S5G7TB",
-        "tech": [
-          "Next.js",
-          "NestJS",
-          "TypeScript",
-          "Mercado Libre API",
-          "PostgreSQL"
-        ],
-        "ownership": "third_party",
-        "impact": "Gestión centralizada de importaciones desde China y reportes de rentabilidad",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
-        "description": "Sistema integral para gestionar el abastecimiento internacional y la estrategia comercial de Korintio. Agiliza la búsqueda y cotización de proveedores en China para importación, mientras se conecta con la API de Mercado Libre para automatizar campañas promocionales y generar reportes de rentabilidad a medida.",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2F1d5abe03-247b-4701-846c-65d016e76600.webp?alt=media"
-        ],
-        "demo": "https://disha-labs.com/",
-        "company": "Korintio",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
-        "sector": "Comercio Internacional & Ecommerce"
-      },
-      {
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2F1da7d04f-8f4a-448d-adcb-a346e9b89fbd.webp?alt=media"
-        ],
-        "description": "Plataforma centralizada desarrollada por DishaLabs para administrar múltiples tiendas online de forma simultánea desde una única interfaz: métricas individuales o consolidadas, control de inventarios por bodega, pagos electrónicos, roles de equipo y generación de guías de envío directamente con transportadoras.",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
-        "tech": [
-          "Next.js",
-          "NestJS",
-          "TypeScript",
-          "PostgreSQL",
-          "Tailwind CSS",
-          "REST APIs"
-        ],
-        "company": "DishaLabs",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "sector": "E-commerce & SaaS",
-        "demo": "https://disha-labs.com/",
-        "id": "01MAD6FQGG7Z8HGV74G0D2FJV6",
-        "title": "Administrador de Tiendas",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
-        "ownership": "own",
-        "impact": "Control centralizado multi-tienda, inventario por bodega y guías automáticas"
-      },
-      {
-        "id": "01MAD31R6473STCWR064VGGFV2",
-        "title": "Web Portfolio",
-        "sector": "Marca Personal & Cloud",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497"
-        ],
-        "tech": [
-          "Next.js",
-          "TypeScript",
-          "Tailwind CSS",
-          "Firebase",
-          "Cloud Functions"
-        ],
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497",
-        "demo": "https://mateo-padilla-pena.web.app",
-        "impact": "Arquitectura Full Stack bilingüe (ES/EN) con generación dinámica de CV y CMS propio",
-        "ownership": "own",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497",
-        "description": "Portafolio profesional interactivo donde presento mi experiencia laboral, proyectos, certificaciones y habilidades técnicas, respaldado por un panel de administración propio y API en Firebase Cloud Functions.",
-        "company": ""
-      },
-      {
-        "demo": "https://miguel-porras-rios.web.app",
-        "impact": "Presencia digital a medida y exhibición interactiva de proyectos de diseño",
-        "title": "Portafolio Digital – Miguel Porras Ríos",
-        "description": "Desarrollo de un sitio web personalizado para presentar la marca personal y el trabajo profesional del diseñador gráfico Miguel Porras Ríos. Centraliza su presentación profesional y exhibe sus proyectos en un espacio propio, accesible y fácil de compartir.",
-        "ownership": "third_party",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media"
-        ],
-        "sector": "Diseño Gráfico & Marca Personal",
-        "id": "01MAD6FQGK4XM9A7Y6ZE9YCQ4B",
-        "company": "Miguel Porras Ríos",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "tech": [
-          "Next.js",
-          "TypeScript",
-          "Tailwind CSS",
-          "React",
-          "SEO"
-        ],
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media"
+        "name": "Julian Peña",
+        "phone": "+57 302 6005450",
+        "position": "Programming Professor, Pascual Bravo University",
+        "email": "julian.pena@pascualbravo.edu.co"
       }
     ],
     "certifications": [
       {
-        "description": "Evaluación de diseño e implementación de APIs RESTful, gestión de endpoints, códigos de estado HTTP y consumo eficiente de servicios.",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
         "institution": "HackerRank",
-        "document": "",
         "category": "Backend",
-        "image": "",
-        "id": "01M76EPFYB5SGZ57GT3E91TH2H",
-        "name": "Rest API (Intermediate)",
-        "date": "2024"
-      },
-      {
-        "document": "",
-        "category": "Frontend",
-        "description": "Dominio de JavaScript moderno ES6+, asincronía (Promises, async/await), closures y patrones de diseño reactivos.",
-        "name": "JavaScript (Intermediate)",
         "date": "2024",
+        "document": "",
+        "description": "Rigorous evaluation of RESTful API design, endpoint management, HTTP status codes, and efficient service integration.",
+        "name": "Rest API (Intermediate)",
+        "id": "01M76EPFYB5SGZ57GT3E91TH2H",
         "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "institution": "HackerRank",
-        "id": "01M76EPFYBQH1ZMMBDAT57T3Y8",
         "image": ""
       },
       {
-        "description": "Resolución de problemas de complejidad algorítmica, estructuras de datos fundamentales, optimización y análisis temporal.",
-        "category": "Algoritmos",
-        "id": "01M76EPFYC2ETRN9CZ1BGDHN2V",
-        "document": "",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "id": "01M76EPFYBQH1ZMMBDAT57T3Y8",
         "date": "2024",
-        "name": "Problem Solving (Basic)",
+        "description": "Mastery of modern ES6+ JavaScript, asynchronous workflows (Promises, async/await), closures, and reactive design patterns.",
+        "category": "Frontend",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "institution": "HackerRank",
+        "name": "JavaScript (Intermediate)",
         "image": "",
-        "institution": "HackerRank"
+        "document": ""
       },
       {
-        "description": "Fundamentos de JavaScript, manipulación de flujo de ejecución, estructuras de datos y buenas prácticas de desarrollo.",
+        "image": "",
+        "description": "Algorithmic problem solving, core data structures, performance optimization, and computational complexity analysis.",
+        "credentialUrl": "https://www.hackerrank.com/certificates/",
+        "name": "Problem Solving (Basic)",
+        "document": "",
+        "institution": "HackerRank",
+        "category": "Algorithms",
+        "id": "01M76EPFYC2ETRN9CZ1BGDHN2V",
+        "date": "2024"
+      },
+      {
+        "institution": "HackerRank",
+        "document": "",
         "credentialUrl": "https://www.hackerrank.com/certificates/",
         "category": "Frontend",
-        "document": "",
-        "institution": "HackerRank",
-        "image": "",
         "date": "2024",
-        "id": "01M76EPFYD5XPXP4A8Y17YA71T",
-        "name": "JavaScript (Basic)"
+        "name": "JavaScript (Basic)",
+        "description": "Core JavaScript fundamentals, execution flow control, data structures, and industry-standard coding practices.",
+        "image": "",
+        "id": "01M76EPFYD5XPXP4A8Y17YA71T"
       },
       {
+        "description": "Python engineering, native collection handling, object-oriented programming, and task automation scripts.",
         "image": "",
-        "document": "",
-        "institution": "HackerRank",
-        "category": "Backend",
         "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "date": "2024",
         "name": "Python (Basic)",
-        "description": "Programación en Python, manejo de colecciones nativas, programación orientada a objetos y scripting automatizado.",
-        "id": "01M76EPFYDS7XNKQZZDD5ZWYW0"
+        "category": "Backend",
+        "document": "",
+        "institution": "HackerRank",
+        "id": "01M76EPFYDS7XNKQZZDD5ZWYW0",
+        "date": "2024"
       },
       {
-        "name": "Java Architecture & Programming",
+        "credentialUrl": "https://edutin.com/verificar/",
         "date": "2024",
+        "description": "Enterprise software architecture with Java, enterprise patterns, concurrency, modular design, and advanced OOP.",
+        "category": "Architecture",
         "image": "",
+        "document": "",
         "institution": "Edutin Academy",
         "id": "01M76EPFYDT2RDWA9QPRZXKZEP",
-        "description": "Arquitectura de software con Java, patrones empresariales, concurrencia, diseño modular y POO avanzada.",
-        "category": "Arquitectura",
-        "document": "",
-        "credentialUrl": "https://edutin.com/verificar/"
+        "name": "Java Architecture & Programming"
       },
       {
-        "document": "",
+        "credentialUrl": "https://edutin.com/verificar/",
+        "description": "Advanced software development with Python, high-throughput APIs, and microservice communication architectures.",
         "category": "Backend",
-        "description": "Desarrollo de aplicaciones avanzadas con Python, APIs de alto rendimiento y arquitectura de servicios.",
-        "name": "Python Advanced Applications",
+        "document": "",
         "date": "2024",
         "image": "",
-        "credentialUrl": "https://edutin.com/verificar/",
-        "institution": "Edutin Academy",
-        "id": "01M76EPFYDHA1R27D2CY1JAC53"
-      },
-      {
-        "institution": "OpenBootcamp",
-        "document": "",
-        "category": "Frameworks",
-        "date": "2023",
-        "name": "Django Enterprise Web Framework",
-        "credentialUrl": "",
-        "description": "Desarrollo web corporativo con Django, ORM relacional, seguridad web, vistas basadas en clases y despliegue.",
-        "image": "",
-        "id": "01M76EPFYDJ0T2XKQPZZEFYRGZ"
-      }
-    ],
-    "experience": [
-      {
-        "period": "Sep 2024 – Actualidad",
-        "id": "01M76EPFYBBM1VY30NTDG6SGYA",
-        "location": "Estados Unidos (Remoto)",
-        "company": "Boston Project LLC",
-        "description": "Participo en el diseño y desarrollo de soluciones de software a medida para diversos clientes como Tecnoglass, Neuromédica, Incodol y una agencia de seguros en Estados Unidos. Mi experiencia abarca todo el ciclo de vida del software, desde arquitectura y desarrollo de funcionalidades hasta soluciones backend y cloud, asumiendo liderazgo técnico en varios proyectos.",
-        "achievements": [
-          "Liderazgo técnico end-to-end en Campaigns Manager (WhatsApp / Meta Business API) desplegado en AWS Serverless para Incodol y Neuromédica",
-          "Desarrollo de plataforma empresarial interna (Project Agenda) para Tecnoglass cubriendo producción, compras, cotizaciones y proyecciones financieras",
-          "Diseño de arquitecturas escalables en la nube y soluciones backend/frontend con TypeScript, Vue.js, Vuetify, AWS y Firebase"
-        ],
-        "position": "Full Stack Developer"
-      },
-      {
-        "id": "01M76EPFYBWEZG3RAKEW623YEJ",
-        "achievements": [
-          "Desarrollo de APIs RESTful de baja latencia con NestJS y TypeScript",
-          "Integración completa de autenticación y validación de usuarios con World App",
-          "Diseño e implementación del motor de puntajes y clasificación en tiempo real"
-        ],
-        "period": "Feb 2025 – May 2025",
-        "position": "Backend Developer",
-        "company": "Eclisse",
-        "description": "Desarrollé el backend de una aplicación móvil de trivia sobre criptomonedas utilizando NestJS y TypeScript. Implementé la integración de APIs RESTful con World App, gestionando la autenticación de usuarios y el sistema de puntajes.",
-        "location": "Buenos Aires, Argentina (Remoto)"
-      }
-    ],
-    "skills": {
-      "cloud": [
-        "Google Cloud Platform",
-        "AWS Lambda",
-        "Firebase Services",
-        "Railway",
-        "Cloud Functions",
-        "Docker",
-        "Git / GitHub"
-      ],
-      "frontend": [
-        "Vue.js",
-        "React",
-        "Vuetify",
-        "Tailwind CSS",
-        "Bootstrap",
-        "HTML5 / Modern CSS"
-      ],
-      "database": [
-        "PostgreSQL",
-        "Cloud Firestore",
-        "DynamoDB",
-        "BigQuery",
-        "Firebase Realtime DB",
-        "SQL"
-      ],
-      "backend": [
-        "TypeScript",
-        "JavaScript",
-        "Python",
-        "NestJS",
-        "Express.js",
-        "Django",
-        "Node.js",
-        "AWS Lambda"
-      ]
-    },
-    "references": [
-      {
-        "email": "sebastianpadilladuque@gmail.com",
-        "name": "Sebastian Padilla",
-        "position": "Comerciante, Korintio",
-        "phone": "+57 320 6663177"
-      },
-      {
-        "phone": "+57 3162953650",
-        "name": "Sebastian Rua",
-        "position": "Ingeniero de Datos, Bancolombia",
-        "email": "ruasebas@gmail.com"
-      },
-      {
-        "phone": "+57 302 6005450",
-        "name": "Julian Peña",
-        "position": "Docente cátedra de programación, Universidad Pascual Bravo",
-        "email": "julian.pena@pascualbravo.edu.co"
-      }
-    ],
-    "courses": [
-      {
-        "name": "Java Architecture & Programming",
-        "id": "01M76EPFYDQ1QXJGJVG2TZGK8Y",
+        "id": "01M76EPFYDHA1R27D2CY1JAC53",
+        "name": "Python Advanced Applications",
         "institution": "Edutin Academy"
       },
       {
-        "institution": "Edutin Academy",
-        "id": "01M76EPFYE2AW9Q8A6AAA86DZF",
-        "name": "Python Advanced Applications"
-      },
-      {
+        "document": "",
+        "date": "2023",
         "institution": "OpenBootcamp",
-        "id": "01M76EPFYEKCGAJHKEDS9089TA",
+        "category": "Frameworks",
+        "id": "01M76EPFYDJ0T2XKQPZZEFYRGZ",
+        "credentialUrl": "",
+        "description": "Enterprise web development with Django, relational ORM, security best practices, class-based views, and deployment.",
+        "image": "",
         "name": "Django Enterprise Web Framework"
-      }
-    ],
-    "languages": [
-      {
-        "id": "01M76EPFYEZ9E9BEVQYDS80R7X",
-        "percentage": 100,
-        "level": "Nativo o bilingüe",
-        "name": "Español"
-      },
-      {
-        "id": "01M76EPFYEA62TKWYZK5DHVFBJ",
-        "percentage": 90,
-        "level": "Competencia profesional completa",
-        "name": "Inglés"
-      }
-    ],
-    "clients": [
-      {
-        "id": "01MAF2V41S332AN4T8SXHM5W4F",
-        "name": "Tecnoglass",
-        "logo": "",
-        "website": "https://www.tecnoglass.com"
-      },
-      {
-        "id": "01MAF2V41TWMXKKSGQC6MM6W60",
-        "name": "Korintio",
-        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41TFKTZ8YSVP7KXSYYJ",
-        "name": "Boston Project LLC",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41TEED5N90SGZXQXVMF",
-        "name": "DishaLabs",
-        "logo": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
-        "website": "https://disha-labs.com"
-      },
-      {
-        "id": "01MAF2V41TDSVKKR8MJD4HE11H",
-        "name": "Incodol",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41TB36K2KYJ5HVPH298",
-        "name": "Neuromédica",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41T96NAYHHD72YPWBGK",
-        "name": "Eclisse",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41THVTP7MP43H3Q6HSS",
-        "name": "Miguel Porras Ríos",
-        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media",
-        "website": ""
-      }
-    ]
-  },
-  "en": {
-    "languages": [
-      {
-        "id": "01M76EPFYEZ9E9BEVQYDS80R7X",
-        "percentage": 100,
-        "name": "Spanish",
-        "level": "Native or Bilingual"
-      },
-      {
-        "level": "Full Professional",
-        "percentage": 90,
-        "id": "01M76EPFYEA62TKWYZK5DHVFBJ",
-        "name": "English"
       }
     ],
     "projects": [
       {
-        "impact": "Used in production by Colombian healthcare institutions including Incodol and Neuromédica",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
-        "ownership": "third_party",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
         "company": "Incodol & Neuromédica",
-        "demo": "https://campaignsmanager.co",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
+        "title": "Campaigns Manager - WhatsApp Automation",
+        "ownership": "third_party",
+        "description": "Led the end-to-end design and development of a mass communication and automated appointment confirmation platform integrated with the official Meta Business API. Built a serverless infrastructure designed for high message volumes, scheduled deliveries, interactive workflows, and delivery tracking.",
+        "id": "01MAD31R629RPT9ATQH9XYQB73",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b",
         "code": "https://github.com/Mateo-Padilla-Pena",
         "sector": "Healthcare & Automation",
+        "impact": "Used in production by Colombian healthcare institutions including Incodol and Neuromédica",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b"
+        ],
         "tech": [
           "AWS",
           "AWS Lambda",
@@ -592,14 +704,10 @@
           "Serverless",
           "Node.js"
         ],
-        "description": "Led the end-to-end design and development of a mass communication and automated appointment confirmation platform integrated with the official Meta Business API. Built a serverless infrastructure designed for high message volumes, scheduled deliveries, interactive workflows, and delivery tracking.",
-        "id": "01MAD31R629RPT9ATQH9XYQB73",
-        "title": "Campaigns Manager - WhatsApp Automation",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R629RPT9ATQH9XYQB73%2Fimages%2F1797889298312_Captura_de_pantalla_2026-12-21_163157.png?alt=media&token=7ec28798-0b1e-48db-ba89-7b987c22379b"
-        ]
+        "demo": "https://campaignsmanager.co"
       },
       {
+        "demo": "#",
         "tech": [
           "Vue.js",
           "Vuetify",
@@ -608,25 +716,36 @@
           "BigQuery",
           "REST APIs"
         ],
-        "sector": "Manufacturing & Enterprise",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
         "ownership": "third_party",
+        "description": "Actively contributed to custom enterprise software for Tecnoglass, building an in-house management platform for tracking production and assembly processes, internal purchasing, customer quotations, accounting workflows, and financial and operational forecasting.",
+        "title": "Project Agenda (Tecnoglass)",
+        "id": "01MAD31R63H9T8NP114W1PYJFD",
+        "sector": "Manufacturing & Enterprise",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "impact": "Core enterprise platform powering production, purchasing, and financial operations at Tecnoglass",
+        "company": "Tecnoglass",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339",
         "images": [
           "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63H9T8NP114W1PYJFD%2Fimages%2F1797889327658_097_.jpg?alt=media&token=9fedf290-f89e-4bcb-aa0d-783076100339"
-        ],
-        "impact": "Core enterprise platform powering production, purchasing, and financial operations at Tecnoglass",
-        "description": "Actively contributed to custom enterprise software for Tecnoglass, building an in-house management platform for tracking production and assembly processes, internal purchasing, customer quotations, accounting workflows, and financial and operational forecasting.",
-        "demo": "#",
-        "title": "Project Agenda (Tecnoglass)",
-        "company": "Tecnoglass",
-        "id": "01MAD31R63H9T8NP114W1PYJFD"
+        ]
       },
       {
-        "code": "https://github.com/Mateo-Padilla-Pena",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
         "id": "01MAD31R63Z7M21ZPRS6MJ4R44",
+        "code": "https://github.com/Mateo-Padilla-Pena",
         "description": "An appointment scheduling platform for professionals where they can publish their services, location, and availability. Each professional gets a personalized booking page shareable on social media or messaging apps for online client booking.",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2F7a6a1fab-9b12-4b0e-ad7b-733f687e6118.png?alt=media"
+        ],
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
+        "title": "ProServe",
+        "impact": "Streamlined online booking and agenda management for independent professionals",
+        "company": "DishaLabs",
+        "sector": "SaaS & Scheduling",
+        "ownership": "third_party",
+        "demo": "#",
         "tech": [
           "TypeScript",
           "Next.js",
@@ -634,82 +753,58 @@
           "Tailwind CSS",
           "Node.js",
           "PostgreSQL"
-        ],
-        "title": "ProServe",
-        "impact": "Streamlined online booking and agenda management for independent professionals",
-        "ownership": "third_party",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
-        "sector": "SaaS & Scheduling",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2Fbfdb125c-2a08-4869-be46-42aaa27f7ca0.png?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmpj3qgmj0004iw38zat9hah2%2Fimages%2F7a6a1fab-9b12-4b0e-ad7b-733f687e6118.png?alt=media"
-        ],
-        "demo": "#",
-        "company": "DishaLabs"
+        ]
       },
       {
-        "id": "01MAD31R63CBQ983WCZ7G590F7",
-        "demo": "#",
-        "company": "DishaLabs",
-        "impact": "High-performance, SEO-optimized web foundation for DishaLabs online presence",
-        "coverImage": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63CBQ983WCZ7G590F7%2Fimages%2F1797889455064_Captura_de_pantalla_2026-12-21_164400.png?alt=media&token=19552bc3-3266-4bb1-a6e7-128dbf77c1e2",
-        "ownership": "third_party",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63CBQ983WCZ7G590F7%2Fimages%2F1797889455064_Captura_de_pantalla_2026-12-21_164400.png?alt=media&token=19552bc3-3266-4bb1-a6e7-128dbf77c1e2"
-        ],
         "code": "https://github.com/Mateo-Padilla-Pena",
+        "coverImage": "",
+        "company": "DishaLabs",
         "sector": "Startup & Digital Product",
+        "images": [],
+        "impact": "High-performance, SEO-optimized web foundation for DishaLabs online presence",
         "title": "DishaLabs Landing",
         "description": "Developed the landing page for my own startup DishaLabs using Next.js, focusing on responsive design, performance, SEO, and a modern user experience built with scalability and maintainability in mind.",
+        "image": "",
         "tech": [
           "Next.js",
           "Tailwind CSS",
           "TypeScript",
           "React",
           "SEO"
-        ]
+        ],
+        "demo": "#",
+        "id": "01MAD31R63CBQ983WCZ7G590F7",
+        "ownership": "third_party"
       },
       {
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
-        "title": "Mercado Libre E-Invoicing & Real-Time Inventory",
+        "ownership": "third_party",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media"
+        ],
         "id": "01MAD6FQGJ2ZNDEKK33Y00248X",
         "impact": "Automated electronic invoicing and real-time stock synchronization",
-        "code": "https://github.com/Mateo-Padilla-Pena",
+        "description": "Direct integration between Korintio's Mercado Libre account and its accounting system, automating the entire post-sale flow. Every approved order instantly issues an electronic invoice and updates inventory in real time, preventing overselling and manual errors.",
+        "sector": "Import & E-commerce",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
+        "title": "Mercado Libre E-Invoicing & Real-Time Inventory",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
+        "company": "Korintio",
+        "demo": "https://disha-labs.com/",
         "tech": [
           "NestJS",
           "TypeScript",
           "Mercado Libre API",
           "PostgreSQL",
           "Webhooks"
-        ],
-        "sector": "Import & E-commerce",
-        "demo": "https://disha-labs.com/",
-        "ownership": "third_party",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2F081cb19e-c5cf-426c-acc6-2c500adda429.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media"
-        ],
-        "description": "Direct integration between Korintio's Mercado Libre account and its accounting system, automating the entire post-sale flow. Every approved order instantly issues an electronic invoice and updates inventory in real time, preventing overselling and manual errors.",
-        "company": "Korintio"
+        ]
       },
       {
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2F1d5abe03-247b-4701-846c-65d016e76600.webp?alt=media"
-        ],
-        "title": "China Sourcing & Commercial Analytics Platform",
-        "ownership": "third_party",
-        "demo": "https://disha-labs.com/",
-        "sector": "International Trade & E-commerce",
-        "id": "01MAD6FQGKG2DEDS4DD8S5G7TB",
         "company": "Korintio",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
-        "description": "End-to-end platform to manage international sourcing and commercial strategy for Korintio. Streamlines supplier search and quoting in China for imports while connecting with the Mercado Libre API to automate promotional campaigns and custom profitability reports.",
+        "ownership": "third_party",
         "code": "https://github.com/Mateo-Padilla-Pena",
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
+        "sector": "International Trade & E-commerce",
         "tech": [
           "Next.js",
           "NestJS",
@@ -717,17 +812,33 @@
           "Mercado Libre API",
           "PostgreSQL"
         ],
-        "impact": "Centralized China import sourcing and automated Mercado Libre profitability analytics"
+        "impact": "Centralized China import sourcing and automated Mercado Libre profitability analytics",
+        "title": "China Sourcing & Commercial Analytics Platform",
+        "id": "01MAD6FQGKG2DEDS4DD8S5G7TB",
+        "demo": "https://disha-labs.com/",
+        "description": "End-to-end platform to manage international sourcing and commercial strategy for Korintio. Streamlines supplier search and quoting in China for imports while connecting with the Mercado Libre API to automate promotional campaigns and custom profitability reports.",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2F1d5abe03-247b-4701-846c-65d016e76600.webp?alt=media"
+        ],
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4w1ny0000qj80mm3zxrch%2Fimages%2Ffea85660-8592-48d0-9d11-cb54f0d2e927.webp?alt=media"
       },
       {
+        "company": "DishaLabs",
+        "id": "01MAD6FQGG7Z8HGV74G0D2FJV6",
+        "code": "https://github.com/Mateo-Padilla-Pena",
+        "title": "Multi-Store Manager",
+        "sector": "E-commerce & SaaS",
+        "description": "Centralized platform built by DishaLabs to manage multiple online stores simultaneously from a single interface: individual or consolidated analytics, multi-warehouse inventory control, electronic payments, team roles, and direct shipping label generation with carriers.",
         "images": [
           "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
           "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2F1da7d04f-8f4a-448d-adcb-a346e9b89fbd.webp?alt=media"
         ],
-        "sector": "E-commerce & SaaS",
-        "code": "https://github.com/Mateo-Padilla-Pena",
         "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
+        "impact": "Unified multi-store operations, warehouse inventory, and automated shipping labels",
         "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxorfvge0002qj7wscdvchjo%2Fimages%2Ff52db27a-3d93-4ffe-b99c-8a796dead6ff.webp?alt=media",
+        "ownership": "own",
         "tech": [
           "Next.js",
           "NestJS",
@@ -736,24 +847,20 @@
           "Tailwind CSS",
           "REST APIs"
         ],
-        "ownership": "own",
-        "company": "DishaLabs",
-        "id": "01MAD6FQGG7Z8HGV74G0D2FJV6",
-        "demo": "https://disha-labs.com/",
-        "impact": "Unified multi-store operations, warehouse inventory, and automated shipping labels",
-        "title": "Multi-Store Manager",
-        "description": "Centralized platform built by DishaLabs to manage multiple online stores simultaneously from a single interface: individual or consolidated analytics, multi-warehouse inventory control, electronic payments, team roles, and direct shipping label generation with carriers."
+        "demo": "https://disha-labs.com/"
       },
       {
-        "title": "Web Portfolio",
-        "description": "A professional interactive portfolio showcasing my work experience, projects, certifications, and technical skills, backed by a custom admin studio and a Firebase Cloud Functions API.",
-        "ownership": "own",
         "sector": "Personal Brand & Cloud",
-        "demo": "https://mateo-padilla-pena.web.app",
+        "company": "",
+        "impact": "Bilingual (ES/EN) Full Stack architecture with dynamic CV generation and custom CMS",
+        "title": "Web Portfolio",
         "images": [
           "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497"
         ],
+        "code": "https://github.com/Mateo-Padilla-Pena",
         "coverImage": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497",
+        "description": "A professional interactive portfolio showcasing my work experience, projects, certifications, and technical skills, backed by a custom admin studio and a Firebase Cloud Functions API.",
+        "ownership": "own",
         "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R6473STCWR064VGGFV2%2Fimages%2F1797889370082_Captura_de_pantalla_2026-12-21_164236.png?alt=media&token=3591c8b1-f38e-4f7e-90de-4674718c9497",
         "tech": [
           "Next.js",
@@ -762,17 +869,23 @@
           "Firebase",
           "Cloud Functions"
         ],
-        "code": "https://github.com/Mateo-Padilla-Pena",
-        "id": "01MAD31R6473STCWR064VGGFV2",
-        "impact": "Bilingual (ES/EN) Full Stack architecture with dynamic CV generation and custom CMS",
-        "company": ""
+        "demo": "https://mateo-padilla-pena.web.app",
+        "id": "01MAD31R6473STCWR064VGGFV2"
       },
       {
         "ownership": "third_party",
-        "description": "Custom website built to showcase the personal brand and graphic design portfolio of Miguel Porras Ríos. Centralizes his professional profile and displays his design projects in a fast, accessible, shareable space.",
-        "title": "Digital Portfolio – Miguel Porras Ríos",
         "impact": "Tailored digital presence and interactive design showcase",
+        "images": [
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
+          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media"
+        ],
+        "description": "Custom website built to showcase the personal brand and graphic design portfolio of Miguel Porras Ríos. Centralizes his professional profile and displays his design projects in a fast, accessible, shareable space.",
+        "sector": "Graphic Design & Personal Brand",
+        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
         "code": "https://github.com/Mateo-Padilla-Pena",
+        "id": "01MAD6FQGK4XM9A7Y6ZE9YCQ4B",
+        "demo": "https://miguel-porras-rios.web.app",
+        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
         "tech": [
           "Next.js",
           "TypeScript",
@@ -781,114 +894,111 @@
           "SEO"
         ],
         "company": "Miguel Porras Ríos",
-        "id": "01MAD6FQGK4XM9A7Y6ZE9YCQ4B",
-        "sector": "Graphic Design & Personal Brand",
-        "demo": "https://miguel-porras-rios.web.app",
-        "image": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media",
-          "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media"
-        ],
-        "coverImage": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2Ffb0c22bf-e794-4146-853f-f1cbbee6193b.webp?alt=media"
+        "title": "Digital Portfolio – Miguel Porras Ríos"
+      }
+    ],
+    "clients": [
+      {
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41S332AN4T8SXHM5W4F%2Flogo%2F1797951421532_097_.jpg?alt=media&token=0cc4dc75-f031-4938-9ca9-30c68216e7f0",
+        "id": "01MAF2V41S332AN4T8SXHM5W4F",
+        "website": "https://www.tecnoglass.com",
+        "name": "Tecnoglass"
+      },
+      {
+        "name": "Korintio",
+        "id": "01MAF2V41TWMXKKSGQC6MM6W60",
+        "website": "https://korintio.com/",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media"
+      },
+      {
+        "id": "01MAF2V41TFKTZ8YSVP7KXSYYJ",
+        "name": "Boston Project LLC",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41TFKTZ8YSVP7KXSYYJ%2Flogo%2F1797951499728_roombox_studio_logo.jpg?alt=media&token=4caebd71-0537-4025-b71b-b59e7673e9d7",
+        "website": "https://bostonprojectllc.com/"
+      },
+      {
+        "id": "01MAF2V41TEED5N90SGZXQXVMF",
+        "logo": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
+        "website": "https://disha-labs.com",
+        "name": "DishaLabs"
+      },
+      {
+        "name": "Incodol",
+        "website": "https://incodol.com/",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41TDSVKKR8MJD4HE11H%2Flogo%2F1797951541305_4141.jpg?alt=media&token=e330e627-eba8-4066-b5f0-40c2fd4562c8",
+        "id": "01MAF2V41TDSVKKR8MJD4HE11H"
+      },
+      {
+        "name": "Neuromédica",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41TB36K2KYJ5HVPH298%2Flogo%2F1797951566458_8nMehekO_400x400.jpg?alt=media&token=d76c45f7-6b44-4067-adc3-d686bda78093",
+        "website": "https://www.neuromedica.com.co/",
+        "id": "01MAF2V41TB36K2KYJ5HVPH298"
+      },
+      {
+        "website": "",
+        "logo": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/clients%2F01MAF2V41T96NAYHHD72YPWBGK%2Flogo%2F1797951604852_1778556336435.jpg?alt=media&token=545741ff-3e82-471d-9fbd-071e4a9fbab6",
+        "id": "01MAF2V41T96NAYHHD72YPWBGK",
+        "name": "Eclisse"
+      },
+      {
+        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media",
+        "id": "01MAF2V41THVTP7MP43H3Q6HSS",
+        "name": "Miguel Porras Ríos",
+        "website": ""
       }
     ],
     "experience": [
       {
+        "company": "Boston Project LLC",
+        "description": "Involved in the design and development of custom software solutions for clients such as Tecnoglass, Neuromédica, Incodol, and an insurance agency in the United States. My experience spans the full software development lifecycle, from building features and designing architectures to implementing backend and cloud solutions, taking on technical leadership responsibilities across several projects.",
+        "location": "United States (Remote)",
         "position": "Full Stack Developer",
+        "period": "Sep 2024 – Present",
         "id": "01M76EPFYBBM1VY30NTDG6SGYA",
         "achievements": [
           "End-to-end technical leadership on Campaigns Manager (WhatsApp / Meta Business API) on AWS Serverless for Incodol and Neuromédica",
           "Built custom enterprise platform (Project Agenda) for Tecnoglass covering production, purchasing, quotations, and financial forecasting",
           "Architected scalable cloud, backend, and frontend solutions using TypeScript, Vue.js, Vuetify, AWS, and Firebase"
-        ],
-        "location": "United States (Remote)",
-        "period": "Sep 2024 – Present",
-        "description": "Involved in the design and development of custom software solutions for clients such as Tecnoglass, Neuromédica, Incodol, and an insurance agency in the United States. My experience spans the full software development lifecycle, from building features and designing architectures to implementing backend and cloud solutions, taking on technical leadership responsibilities across several projects.",
-        "company": "Boston Project LLC"
+        ]
       },
       {
+        "period": "Feb 2025 – May 2025",
+        "position": "Backend Developer",
+        "company": "Eclisse",
+        "id": "01M76EPFYBWEZG3RAKEW623YEJ",
         "achievements": [
           "Engineered low-latency RESTful APIs with NestJS and TypeScript",
           "Implemented user authentication and verification integration with World App",
           "Designed and managed the real-time scoring and leaderboard system"
         ],
-        "position": "Backend Developer",
-        "id": "01M76EPFYBWEZG3RAKEW623YEJ",
-        "period": "Feb 2025 – May 2025",
-        "company": "Eclisse",
-        "location": "Buenos Aires Province, Argentina (Remote)",
-        "description": "Developed the backend of a mobile cryptocurrency quiz application using NestJS and TypeScript. Implemented RESTful API integration with World App, handling user authentication and managing the scoring system."
+        "description": "Developed the backend of a mobile cryptocurrency quiz application using NestJS and TypeScript. Implemented RESTful API integration with World App, handling user authentication and managing the scoring system.",
+        "location": "Buenos Aires Province, Argentina (Remote)"
       }
     ],
-    "personal": {
-      "available": true,
-      "bio": "Full-stack developer with strong backend experience and a genuine passion for software development. Driven by continuous learning, always seeking new things to expand my knowledge, refine my skills, and deliver better solutions. I adapt quickly to different tools and methodologies, focused on creating value in every project.",
-      "linkedin": "linkedin.com/in/mateo-padilla-peña",
-      "role": "Full Stack Developer",
-      "location": "Medellín, Antioquia, Colombia",
-      "email": "mateopadilla707@gmail.com",
-      "phone": "+57 321 618 7473",
-      "story": "Full-stack developer with strong backend experience and a genuine passion for software development. Driven by continuous learning, always seeking new things to expand my knowledge, refine my skills, and deliver better solutions. I adapt quickly to different tools and methodologies, focused on creating value in every project.",
-      "name": "Mateo Padilla Peña",
-      "profilePhoto": "/avatar.jpg",
-      "github": "github.com/Mateo-Padilla-Pena"
-    },
-    "courses": [
-      {
-        "id": "01M76EPFYDQ1QXJGJVG2TZGK8Y",
-        "name": "Java Architecture & Programming",
-        "institution": "Edutin Academy"
-      },
-      {
-        "id": "01M76EPFYE2AW9Q8A6AAA86DZF",
-        "name": "Python Advanced Applications",
-        "institution": "Edutin Academy"
-      },
-      {
-        "institution": "OpenBootcamp",
-        "id": "01M76EPFYEKCGAJHKEDS9089TA",
-        "name": "Django Enterprise Web Framework"
-      }
-    ],
-    "skills": {
-      "cloud": [
-        "Google Cloud Platform",
-        "AWS Lambda",
-        "Firebase Services",
-        "Railway",
-        "Cloud Functions",
-        "Docker",
-        "Git / GitHub"
-      ],
-      "backend": [
-        "TypeScript",
-        "JavaScript",
-        "Python",
-        "NestJS",
-        "Express.js",
-        "Django",
-        "Node.js",
-        "AWS Lambda"
-      ],
-      "frontend": [
-        "Vue.js",
-        "React",
-        "Vuetify",
-        "Tailwind CSS",
-        "Bootstrap",
-        "HTML5 / Modern CSS"
-      ],
-      "database": [
-        "PostgreSQL",
-        "Cloud Firestore",
-        "DynamoDB",
-        "BigQuery",
-        "Firebase Realtime DB",
-        "SQL"
-      ]
-    },
     "about": {
       "skills": {
+        "backend": [
+          {
+            "logo": "javascript",
+            "name": "TypeScript"
+          },
+          {
+            "logo": "nestjs",
+            "name": "NestJS"
+          },
+          {
+            "name": "Python",
+            "logo": "python"
+          },
+          {
+            "logo": "expressjs",
+            "name": "Express.js"
+          },
+          {
+            "logo": "django",
+            "name": "Django"
+          }
+        ],
         "services": [
           {
             "logo": "googlecloud",
@@ -917,8 +1027,8 @@
             "name": "Vue.js"
           },
           {
-            "name": "Tailwind CSS",
-            "logo": "tailwindcss"
+            "logo": "tailwindcss",
+            "name": "Tailwind CSS"
           },
           {
             "name": "Vuetify",
@@ -929,195 +1039,81 @@
             "logo": "html5"
           },
           {
-            "logo": "javascript",
-            "name": "JavaScript (ESNext)"
-          }
-        ],
-        "backend": [
-          {
-            "name": "TypeScript",
+            "name": "JavaScript (ESNext)",
             "logo": "javascript"
-          },
-          {
-            "name": "NestJS",
-            "logo": "nestjs"
-          },
-          {
-            "name": "Python",
-            "logo": "python"
-          },
-          {
-            "logo": "expressjs",
-            "name": "Express.js"
-          },
-          {
-            "logo": "django",
-            "name": "Django"
           }
         ]
       },
       "story": "Full-stack developer with strong backend experience and a genuine passion for software development. Driven by continuous learning, always seeking new things to expand my knowledge, refine my skills, and deliver better solutions. I adapt quickly to different tools and methodologies, focused on creating value in every project."
     },
-    "certifications": [
+    "languages": [
       {
-        "description": "Rigorous evaluation of RESTful API design, endpoint management, HTTP status codes, and efficient service integration.",
-        "id": "01M76EPFYB5SGZ57GT3E91TH2H",
-        "institution": "HackerRank",
-        "document": "",
-        "category": "Backend",
-        "date": "2024",
-        "name": "Rest API (Intermediate)",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "image": ""
+        "percentage": 100,
+        "level": "Native or Bilingual",
+        "id": "01M76EPFYEZ9E9BEVQYDS80R7X",
+        "name": "Spanish"
       },
       {
-        "date": "2024",
-        "name": "JavaScript (Intermediate)",
-        "description": "Mastery of modern ES6+ JavaScript, asynchronous workflows (Promises, async/await), closures, and reactive design patterns.",
-        "category": "Frontend",
-        "document": "",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "institution": "HackerRank",
-        "image": "",
-        "id": "01M76EPFYBQH1ZMMBDAT57T3Y8"
-      },
+        "percentage": 90,
+        "name": "English",
+        "id": "01M76EPFYEA62TKWYZK5DHVFBJ",
+        "level": "Full Professional"
+      }
+    ],
+    "courses": [
       {
-        "description": "Algorithmic problem solving, core data structures, performance optimization, and computational complexity analysis.",
-        "name": "Problem Solving (Basic)",
-        "date": "2024",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "image": "",
-        "institution": "HackerRank",
-        "document": "",
-        "category": "Algorithms",
-        "id": "01M76EPFYC2ETRN9CZ1BGDHN2V"
-      },
-      {
-        "institution": "HackerRank",
-        "document": "",
-        "category": "Frontend",
-        "description": "Core JavaScript fundamentals, execution flow control, data structures, and industry-standard coding practices.",
-        "date": "2024",
-        "name": "JavaScript (Basic)",
-        "id": "01M76EPFYD5XPXP4A8Y17YA71T",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "image": ""
-      },
-      {
-        "id": "01M76EPFYDS7XNKQZZDD5ZWYW0",
-        "description": "Python engineering, native collection handling, object-oriented programming, and task automation scripts.",
-        "document": "",
-        "category": "Backend",
-        "credentialUrl": "https://www.hackerrank.com/certificates/",
-        "institution": "HackerRank",
-        "name": "Python (Basic)",
-        "date": "2024",
-        "image": ""
-      },
-      {
-        "image": "",
-        "description": "Enterprise software architecture with Java, enterprise patterns, concurrency, modular design, and advanced OOP.",
-        "id": "01M76EPFYDT2RDWA9QPRZXKZEP",
-        "credentialUrl": "https://edutin.com/verificar/",
         "institution": "Edutin Academy",
-        "name": "Java Architecture & Programming",
-        "date": "2024",
-        "document": "",
-        "category": "Architecture"
+        "id": "01M76EPFYDQ1QXJGJVG2TZGK8Y",
+        "name": "Java Architecture & Programming"
       },
       {
         "institution": "Edutin Academy",
-        "category": "Backend",
-        "document": "",
-        "credentialUrl": "https://edutin.com/verificar/",
-        "id": "01M76EPFYDHA1R27D2CY1JAC53",
-        "date": "2024",
-        "name": "Python Advanced Applications",
-        "description": "Advanced software development with Python, high-throughput APIs, and microservice communication architectures.",
-        "image": ""
+        "id": "01M76EPFYE2AW9Q8A6AAA86DZF",
+        "name": "Python Advanced Applications"
       },
       {
-        "name": "Django Enterprise Web Framework",
-        "date": "2023",
-        "image": "",
-        "credentialUrl": "",
-        "description": "Enterprise web development with Django, relational ORM, security best practices, class-based views, and deployment.",
         "institution": "OpenBootcamp",
-        "category": "Frameworks",
-        "id": "01M76EPFYDJ0T2XKQPZZEFYRGZ",
-        "document": ""
+        "name": "Django Enterprise Web Framework",
+        "id": "01M76EPFYEKCGAJHKEDS9089TA"
       }
     ],
-    "references": [
-      {
-        "position": "Merchant & Business Owner, Korintio",
-        "email": "sebastianpadilladuque@gmail.com",
-        "name": "Sebastian Padilla",
-        "phone": "+57 320 6663177"
-      },
-      {
-        "position": "Data Engineer, Bancolombia",
-        "phone": "+57 3162953650",
-        "email": "ruasebas@gmail.com",
-        "name": "Sebastian Rua"
-      },
-      {
-        "position": "Programming Professor, Pascual Bravo University",
-        "email": "julian.pena@pascualbravo.edu.co",
-        "name": "Julian Peña",
-        "phone": "+57 302 6005450"
-      }
-    ],
-    "clients": [
-      {
-        "id": "01MAF2V41S332AN4T8SXHM5W4F",
-        "name": "Tecnoglass",
-        "logo": "",
-        "website": "https://www.tecnoglass.com"
-      },
-      {
-        "id": "01MAF2V41TWMXKKSGQC6MM6W60",
-        "name": "Korintio",
-        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxo4i1pb0000qjbsroa2xxys%2Fimages%2Ff919fef7-87fa-4a2c-98c7-2e0d83f9928e.webp?alt=media",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41TFKTZ8YSVP7KXSYYJ",
-        "name": "Boston Project LLC",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41TEED5N90SGZXQXVMF",
-        "name": "DishaLabs",
-        "logo": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
-        "website": "https://disha-labs.com"
-      },
-      {
-        "id": "01MAF2V41TDSVKKR8MJD4HE11H",
-        "name": "Incodol",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41TB36K2KYJ5HVPH298",
-        "name": "Neuromédica",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41T96NAYHHD72YPWBGK",
-        "name": "Eclisse",
-        "logo": "",
-        "website": ""
-      },
-      {
-        "id": "01MAF2V41THVTP7MP43H3Q6HSS",
-        "name": "Miguel Porras Ríos",
-        "logo": "https://firebasestorage.googleapis.com/v0/b/dishalabs-intran.firebasestorage.app/o/products%2Fcmxtocubx0000s601inqmsjy4%2Fimages%2F38d5407b-334d-44e7-a51d-089f81ad40a3.webp?alt=media",
-        "website": ""
-      }
-    ]
+    "skills": {
+      "frontend": [
+        "Vue.js",
+        "React",
+        "Vuetify",
+        "Tailwind CSS",
+        "Bootstrap",
+        "HTML5 / Modern CSS"
+      ],
+      "cloud": [
+        "Google Cloud Platform",
+        "AWS Lambda",
+        "Firebase Services",
+        "Railway",
+        "Cloud Functions",
+        "Docker",
+        "Git / GitHub"
+      ],
+      "backend": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "NestJS",
+        "Express.js",
+        "Django",
+        "Node.js",
+        "AWS Lambda"
+      ],
+      "database": [
+        "PostgreSQL",
+        "Cloud Firestore",
+        "DynamoDB",
+        "BigQuery",
+        "Firebase Realtime DB",
+        "SQL"
+      ]
+    }
   },
   "shared": {
     "projects": {
@@ -1150,11 +1146,9 @@
         "code": "https://github.com/Mateo-Padilla-Pena"
       },
       "01MAD31R63CBQ983WCZ7G590F7": {
-        "image": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63CBQ983WCZ7G590F7%2Fimages%2F1797889455064_Captura_de_pantalla_2026-12-21_164400.png?alt=media&token=19552bc3-3266-4bb1-a6e7-128dbf77c1e2",
-        "coverImage": "https://disha-labs.com/brand/dishalabs-mark-light.webp",
-        "images": [
-          "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/projects%2F01MAD31R63CBQ983WCZ7G590F7%2Fimages%2F1797889455064_Captura_de_pantalla_2026-12-21_164400.png?alt=media&token=19552bc3-3266-4bb1-a6e7-128dbf77c1e2"
-        ],
+        "image": "",
+        "coverImage": "",
+        "images": [],
         "demo": "#",
         "code": "https://github.com/Mateo-Padilla-Pena"
       },
@@ -1250,7 +1244,7 @@
         "credentialUrl": ""
       }
     },
-    "profilePhoto": "/avatar.jpg"
+    "profilePhoto": "https://firebasestorage.googleapis.com/v0/b/mateo-padilla-pena.firebasestorage.app/o/profilePhoto%2F1797974237161_portfolio-image.jpeg?alt=media&token=5ff55a92-1b08-476d-b102-e879ead16f1a"
   },
-  "updatedAt": "2026-12-22T14:24:10.383Z"
+  "updatedAt": "2026-12-22T21:17:19.498Z"
 }

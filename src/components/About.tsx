@@ -43,10 +43,6 @@ const About: React.FC<AboutProps> = ({ story, skills }) => {
         {/* Section title */}
         <ScrollAnimation direction="down" delay={0.1}>
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 border border-primary/20 text-primary mb-3">
-              <Terminal className="w-3 h-3" />
-              <span>{language === "es" ? "Perfil & Especialidad" : "Profile & Tech Stack"}</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
               {language === "es" ? "Sobre" : "About"}{" "}
               <span className="bg-gradient-to-r from-primary to-sky-500 bg-clip-text text-transparent">

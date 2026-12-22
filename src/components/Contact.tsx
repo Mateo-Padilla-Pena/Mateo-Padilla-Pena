@@ -127,10 +127,6 @@ const Contact: React.FC<ContactProps> = ({ personal }) => {
         {/* Section title */}
         <ScrollAnimation direction="down" delay={0.1}>
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 border border-primary/20 text-primary mb-3">
-              <MessageSquare className="w-3 h-3" />
-              <span>{language === "es" ? "Canales Directos" : "Direct Channels"}</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
               {language === "es" ? "Iniciemos una" : "Let's Start a"}{" "}
               <span className="bg-gradient-to-r from-primary to-sky-500 bg-clip-text text-transparent">

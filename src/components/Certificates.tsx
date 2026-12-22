@@ -107,10 +107,6 @@ export const Certificates: React.FC<CertificatesProps> = ({
         {/* Header */}
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12">
           <ScrollAnimation direction="down" delay={0.1} className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 border border-primary/20 text-primary mb-3">
-              <Award className="w-3 h-3" />
-              <span>{isEs ? "Acreditaciones & Certificaciones" : "Accreditations & Certificates"}</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               {isEs ? "Certificaciones" : "Verified"}{" "}
               <span className="bg-gradient-to-r from-primary via-sky-500 to-blue-600 bg-clip-text text-transparent">

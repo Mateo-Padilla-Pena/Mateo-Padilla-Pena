@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { ClientItem } from "@/types/portfolio";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -13,6 +13,11 @@ export const ClientsStrip: React.FC<ClientsStripProps> = ({ clients = [] }) => {
   const { language } = useLanguage();
   const isEs = language === "es";
   const prefersReducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (!clients || clients.length === 0) return null;
 
@@ -37,11 +42,11 @@ export const ClientsStrip: React.FC<ClientsStripProps> = ({ clients = [] }) => {
         <motion.div
           className="flex items-center gap-12 sm:gap-16 w-max"
           animate={
-            prefersReducedMotion
-              ? undefined
-              : {
+            mounted && !prefersReducedMotion
+              ? {
                   x: ["0%", "-50%"],
                 }
+              : undefined
           }
           transition={{
             duration: Math.max(18, clients.length * 3.5),

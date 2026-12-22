@@ -14,7 +14,7 @@ import Certificates from "../components/Certificates";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import PeekingAvatar from "../components/PeekingAvatar";
-import { FloatingCvButton } from "../components/CvDownloadModal";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 const Portfolio = () => {
   const { data } = useLanguage();
@@ -50,7 +50,7 @@ const Portfolio = () => {
       </main>
 
       <PeekingAvatar />
-      <FloatingCvButton />
+      <WhatsAppButton />
 
       <Footer name={data.personal.name} />
     </div>

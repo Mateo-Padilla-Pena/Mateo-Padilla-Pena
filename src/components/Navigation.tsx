@@ -3,10 +3,11 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FileDown } from "lucide-react";
 import MobileHeader from "./MobileHeader";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeSwitcher from "./ThemeSwitcher";
-import ProjectsDropdown from "./ProjectsDropdown";
+import CvDownloadModal from "./CvDownloadModal";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface NavigationProps {
@@ -18,6 +19,7 @@ const Navigation: React.FC<NavigationProps> = ({ name }) => {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
+  const [cvModalOpen, setCvModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,8 +77,12 @@ const Navigation: React.FC<NavigationProps> = ({ name }) => {
               {language === "es" ? "Sobre mí" : "About"}
             </Link>
 
-            {/* Interactive Projects Dropdown */}
-            <ProjectsDropdown />
+            <Link
+              href={getAnchor("#projects")}
+              className="text-xs font-medium px-3.5 py-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors"
+            >
+              {language === "es" ? "Proyectos" : "Projects"}
+            </Link>
 
             <Link
               href={getAnchor("#experience")}
@@ -100,13 +106,23 @@ const Navigation: React.FC<NavigationProps> = ({ name }) => {
             </Link>
           </nav>
 
-          {/* Language and Theme controls aligned to content right edge */}
-          <div className="flex items-center gap-2.5">
+          {/* Language, Theme and CV controls aligned to content right edge */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCvModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shadow-sm transition-all cursor-pointer"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>{language === "es" ? "Currículum" : "Resume"}</span>
+            </button>
             <LanguageSwitcher />
             <ThemeSwitcher />
           </div>
         </div>
       </header>
+
+      <CvDownloadModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </>
   );
 };

@@ -269,18 +269,6 @@ export const CvDownloadModal: React.FC<CvDownloadModalProps> = ({
             </span>
           </button>
         </div>
-
-        <div className="mt-4 pt-3 border-t border-border flex items-center justify-center">
-          <a
-            href={`/cv-preview.html?lang=${language}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium"
-          >
-            <span>{isEs ? "Ver plantilla en vivo" : "View live template"}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
       </div>
     </div>
   );
