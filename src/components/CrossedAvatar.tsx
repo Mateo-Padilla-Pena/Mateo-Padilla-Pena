@@ -58,7 +58,7 @@ export const CrossedAvatar: React.FC<CrossedAvatarProps> = ({ className = "" }) 
       <div className="relative aspect-square max-h-full max-w-full w-auto h-auto flex items-center justify-center overflow-hidden">
         <img
           src="/avatar-crossed.png"
-          alt="Mateo cruzado de brazos"
+          alt=""
           className="w-full h-full object-cover pointer-events-none select-none block"
         />
 

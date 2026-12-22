@@ -9,6 +9,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { portfolioService, storageService } from "@/services";
 import { AdminConfirmDialog, AdminAlertDialog } from "@/components/admin/AdminDialog";
+import { AdminDataTable } from "@/components/admin/AdminDataTable";
 import {
   PortfolioData,
   Project,
@@ -16,6 +17,7 @@ import {
   CertificateItem,
   Course,
   Language,
+  ClientItem,
 } from "@/types/portfolio";
 import {
   Save,
@@ -45,6 +47,7 @@ import {
   Loader2,
   Sparkles,
   Eye,
+  Building2,
 } from "lucide-react";
 import { generatePdfThumbnailBlob, generateThumbnailFromUrl } from "@/lib/pdfThumbnail";
 
@@ -56,6 +59,7 @@ type SectionTab =
   | "certificates"
   | "courses"
   | "languages"
+  | "clients"
   | "json";
 
 export default function AdminPage() {
@@ -72,12 +76,31 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
+  useEffect(() => {
+    if (!statusMessage) return;
+    const timer = setTimeout(() => setStatusMessage(null), 5000);
+    return () => clearTimeout(timer);
+  }, [statusMessage]);
+
   // Raw JSON state for emergency/advanced mode
   const [jsonText, setJsonText] = useState("");
   const [jsonError, setJsonError] = useState("");
 
-  // Project modal / edit state
+  // Module modal / edit state
   const [editingProjectIndex, setEditingProjectIndex] = useState<number | null>(null);
+  const [editingExpIndex, setEditingExpIndex] = useState<number | null>(null);
+  const [editingCertIndex, setEditingCertIndex] = useState<number | null>(null);
+  const [editingCourseIndex, setEditingCourseIndex] = useState<number | null>(null);
+  const [editingLangIndex, setEditingLangIndex] = useState<number | null>(null);
+  const [editingClientIndex, setEditingClientIndex] = useState<number | null>(null);
+  const clientLogoInputRef = useRef<HTMLInputElement>(null);
+  const quickClientLogoInputRef = useRef<HTMLInputElement>(null);
+  const [quickClientModal, setQuickClientModal] = useState<{
+    isOpen: boolean;
+    name: string;
+    logo: string;
+    website: string;
+  }>({ isOpen: false, name: "", logo: "", website: "" });
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
 
@@ -236,7 +259,10 @@ export default function AdminPage() {
     }
   };
 
-  const handleSaveToFirestore = async () => {
+  const handleSaveToFirestore = async (
+    overrideEs?: PortfolioData,
+    overrideEn?: PortfolioData
+  ) => {
     if (!auth.currentUser) {
       setStatusMessage({
         type: "error",
@@ -249,18 +275,18 @@ export default function AdminPage() {
     setStatusMessage(null);
     try {
       await portfolioService.saveContent({
-        es: dataEs,
-        en: dataEn,
+        es: overrideEs ?? dataEs,
+        en: overrideEn ?? dataEn,
       });
       setStatusMessage({
         type: "success",
-        text: "¡Módulos validados con Joi y guardados exitosamente!",
+        text: "Guardado",
       });
     } catch (err: any) {
       console.error("Error saving content:", err);
       setStatusMessage({
         type: "error",
-        text: `Error de guardado: ${err.message}. Verifica que hayas publicado las reglas en tu consola de Firestore.`,
+        text: `Error de guardado: ${err.message}`,
       });
     } finally {
       setSaving(false);
@@ -573,7 +599,7 @@ export default function AdminPage() {
 
   // Project helpers
   const isSharedProjectMediaField = (field: keyof Project) => {
-    return ["image", "coverImage", "images", "demo", "code"].includes(field);
+    return ["image", "coverImage", "images", "demo", "code", "ownership", "company"].includes(field);
   };
 
   const updateProjectField = (index: number, field: keyof Project, value: any) => {
@@ -709,36 +735,46 @@ export default function AdminPage() {
     openConfirm({
       title: "¿Eliminar proyecto permanentemente?",
       description: "Esta acción eliminará el proyecto y su configuración en todos los idiomas de forma permanente.",
-      detail: `${projectTitle} (ID: ${targetProj?.id ? targetProj.id.slice(0, 10) + "..." : `#${index + 1}`})`,
+      detail: projectTitle,
       variant: "danger",
       confirmText: "Eliminar Proyecto",
-      onConfirm: () => {
-        if (targetProj?.id) {
-          const updated = portfolioService.deleteProject(targetProj.id, { es: dataEs, en: dataEn });
-          setDataEs(updated.es);
-          setDataEn(updated.en);
-        } else {
-          setDataEs((prev) => ({
-            ...prev,
-            projects: (prev.projects || []).filter((_, i) => i !== index),
-          }));
-          setDataEn((prev) => ({
-            ...prev,
-            projects: (prev.projects || []).filter((_, i) => i !== index),
-          }));
-        }
+      onConfirm: async () => {
+        const updated = targetProj?.id
+          ? portfolioService.deleteProject(targetProj.id, { es: dataEs, en: dataEn })
+          : {
+              es: { ...dataEs, projects: (dataEs.projects || []).filter((_, i) => i !== index) },
+              en: { ...dataEn, projects: (dataEn.projects || []).filter((_, i) => i !== index) },
+            };
+        setDataEs(updated.es);
+        setDataEn(updated.en);
         if (editingProjectIndex === index) {
           setEditingProjectIndex(null);
         }
         closeConfirm();
+        await handleSaveToFirestore(updated.es, updated.en);
       },
     });
   };
 
-  const handleMoveProject = (index: number, direction: "up" | "down") => {
+  const handleMoveProject = async (index: number, direction: "up" | "down") => {
     const updated = portfolioService.moveProject(index, direction, { es: dataEs, en: dataEn });
     setDataEs(updated.es);
     setDataEn(updated.en);
+    await handleSaveToFirestore(updated.es, updated.en);
+  };
+
+  const handleReorderProjects = async (fromIndex: number, toIndex: number) => {
+    const reorder = <T,>(list: T[]) => {
+      const cloned = [...(list || [])];
+      const [moved] = cloned.splice(fromIndex, 1);
+      cloned.splice(toIndex, 0, moved);
+      return cloned;
+    };
+    const nextEs = { ...dataEs, projects: reorder(dataEs.projects) };
+    const nextEn = { ...dataEn, projects: reorder(dataEn.projects) };
+    setDataEs(nextEs);
+    setDataEn(nextEn);
+    await handleSaveToFirestore(nextEs, nextEn);
   };
 
   // Certificate helpers (normalizes string | CertificateItem)
@@ -785,6 +821,7 @@ export default function AdminPage() {
       ...prev,
       certifications: [newCertEn, ...(prev.certifications || [])],
     }));
+    setEditingCertIndex(0);
   };
 
   const handleDeleteCertificate = (idx: number) => {
@@ -797,23 +834,19 @@ export default function AdminPage() {
       detail: `${certName} • ${cert.institution || "Sin institución"}`,
       variant: "danger",
       confirmText: "Eliminar Certificación",
-      onConfirm: () => {
+      onConfirm: async () => {
         const certId = typeof rawCert === "object" ? rawCert.id : null;
-        if (certId) {
-          const updated = portfolioService.deleteCertificate(certId, { es: dataEs, en: dataEn });
-          setDataEs(updated.es);
-          setDataEn(updated.en);
-        } else {
-          setDataEs((prev) => ({
-            ...prev,
-            certifications: (prev.certifications || []).filter((_, i) => i !== idx),
-          }));
-          setDataEn((prev) => ({
-            ...prev,
-            certifications: (prev.certifications || []).filter((_, i) => i !== idx),
-          }));
-        }
+        const updated = certId
+          ? portfolioService.deleteCertificate(certId, { es: dataEs, en: dataEn })
+          : {
+              es: { ...dataEs, certifications: (dataEs.certifications || []).filter((_, i) => i !== idx) },
+              en: { ...dataEn, certifications: (dataEn.certifications || []).filter((_, i) => i !== idx) },
+            };
+        setDataEs(updated.es);
+        setDataEn(updated.en);
+        if (editingCertIndex === idx) setEditingCertIndex(null);
         closeConfirm();
+        await handleSaveToFirestore(updated.es, updated.en);
       },
     });
   };
@@ -849,238 +882,240 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-3.5">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 shadow-sm">
-              <FolderKanban className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-sm font-bold text-white">Panel de Administración</h1>
-              <p className="text-[11px] text-slate-400">{user.email || "Administrador"}</p>
-            </div>
-          </div>
-
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleLoadDefaults}
-              title="Restablece datos base"
-              className="p-2 text-slate-400 hover:text-slate-200 bg-slate-800/60 hover:bg-slate-800 border border-slate-700 rounded-lg text-xs transition-colors flex items-center gap-1"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Restaurar</span>
-            </button>
-
-            <Link
-              href="/"
-              target="_blank"
-              className="p-2 text-slate-400 hover:text-slate-200 bg-slate-800/60 hover:bg-slate-800 border border-slate-700 rounded-lg text-xs transition-colors flex items-center gap-1"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Ver Sitio</span>
-            </Link>
-
-            <button
-              onClick={handleMigrateAllToFirestore}
-              disabled={saving}
-              title="Migra todo el contenido completo a Firestore como única fuente de verdad"
-              className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-semibold shadow-md transition-all disabled:opacity-50 cursor-pointer"
-            >
-              <span>🚀 Migrar Todo a Firestore</span>
-            </button>
-
-            <button
-              onClick={handleSaveToFirestore}
-              disabled={saving}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-xs font-semibold shadow-md transition-all disabled:opacity-50"
-            >
-              {saving ? (
-                <>
-                  <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Guardando...</span>
-                </>
+    <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col md:flex-row font-sans">
+      {/* Full-height Left Sidebar (shadcn/ui dashboard shell) */}
+      <aside className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-zinc-800 bg-zinc-950 flex flex-col md:sticky md:top-0 md:h-screen z-30">
+        {/* Branding Header */}
+        <div className="p-4 border-b border-zinc-800 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative w-9 h-9 rounded-md overflow-hidden bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-50 font-bold text-xs shrink-0">
+              {currentData.personal?.profilePhoto ? (
+                <Image
+                  src={currentData.personal.profilePhoto}
+                  alt=""
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
               ) : (
-                <>
-                  <Save className="w-3.5 h-3.5" />
-                  <span>Guardar Cambios</span>
-                </>
+                <span>MP</span>
               )}
-            </button>
-
-            <button
-              onClick={() => {
-                openConfirm({
-                  title: "¿Cerrar sesión?",
-                  description: "Saldrás del panel de administración. Cualquier cambio no guardado en la sesión se perderá.",
-                  variant: "warning",
-                  confirmText: "Cerrar Sesión",
-                  onConfirm: async () => {
-                    closeConfirm();
-                    await signOut(auth);
-                  },
-                });
-              }}
-              title="Cerrar Sesión"
-              className="p-2 text-red-400 hover:text-red-300 hover:bg-red-500/10 border border-red-500/20 rounded-lg transition-colors ml-1 cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h1 className="text-sm font-semibold text-zinc-50 tracking-tight truncate">
+                  Mateo Padilla
+                </h1>
+                <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0">
+                  Studio
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-400 truncate">
+                {user.email || "mateopadilla707@gmail.com"}
+              </p>
+            </div>
           </div>
-        </div>
-      </header>
 
-      {/* Status banner */}
-      {statusMessage && (
-        <div
-          className={`px-4 py-2.5 text-xs flex items-center justify-between border-b ${
-            statusMessage.type === "success"
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
-              : "bg-red-500/10 border-red-500/30 text-red-300"
-          }`}
-        >
-          <div className="max-w-7xl mx-auto w-full flex items-center gap-2">
-            {statusMessage.type === "success" ? (
-              <Check className="w-4 h-4 shrink-0 text-emerald-400" />
-            ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
-            )}
-            <span>{statusMessage.text}</span>
-          </div>
-          <button onClick={() => setStatusMessage(null)} className="text-slate-400 hover:text-white">
-            <X className="w-4 h-4" />
+          {/* Mobile Logout */}
+          <button
+            onClick={() => {
+              openConfirm({
+                title: "¿Cerrar sesión?",
+                description: "Saldrás de Mateo Padilla Studio.",
+                variant: "warning",
+                confirmText: "Cerrar Sesión",
+                onConfirm: async () => {
+                  closeConfirm();
+                  await signOut(auth);
+                },
+              });
+            }}
+            title="Cerrar Sesión"
+            className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-md text-zinc-400 hover:bg-red-950/60 hover:text-red-400 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
-      )}
 
-      {/* Main Body */}
-      <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col md:flex-row gap-6 p-4 lg:p-8">
-        {/* Left Navigation Tabs */}
-        <aside className="w-full md:w-60 shrink-0">
-          <nav className="flex md:flex-col gap-1.5 overflow-x-auto pb-2 md:pb-0 bg-slate-900/50 p-2 rounded-2xl border border-slate-800">
+        {/* Navigation Links */}
+        <nav className="flex md:flex-col gap-1 overflow-x-auto md:overflow-y-auto p-3 flex-1">
+          <p className="hidden md:block px-2.5 pb-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+            Contenido
+          </p>
             <button
               onClick={() => setActiveTab("projects")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-md text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "projects"
-                  ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-zinc-900 text-zinc-50 border border-zinc-800"
+                  : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60"
               }`}
             >
               <FolderKanban className="w-4 h-4" />
-              <span>projects ({currentData.projects?.length || 0})</span>
+              <span>Proyectos ({currentData.projects?.length || 0})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("clients")}
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-md text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
+                activeTab === "clients"
+                  ? "bg-zinc-900 text-zinc-50 border border-zinc-800"
+                  : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60"
+              }`}
+            >
+              <Building2 className="w-4 h-4" />
+              <span>Clientes ({currentData.clients?.length || 0})</span>
             </button>
 
             <button
               onClick={() => setActiveTab("personalData")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "personalData"
                   ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
               <UserIcon className="w-4 h-4" />
-              <span>personalData</span>
+              <span>Perfil y Bio</span>
             </button>
 
             <button
               onClick={() => setActiveTab("experience")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "experience"
                   ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
               <Briefcase className="w-4 h-4" />
-              <span>experience ({currentData.experience?.length || 0})</span>
+              <span>Experiencia ({currentData.experience?.length || 0})</span>
             </button>
 
             <button
               onClick={() => setActiveTab("skills")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "skills"
                   ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
               <Code2 className="w-4 h-4" />
-              <span>skills (unificado)</span>
+              <span>Habilidades</span>
             </button>
 
             <button
               onClick={() => setActiveTab("certificates")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "certificates"
                   ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
               <Award className="w-4 h-4" />
-              <span>certificates ({currentData.certifications?.length || 0})</span>
+              <span>Certificados ({currentData.certifications?.length || 0})</span>
             </button>
 
             <button
               onClick={() => setActiveTab("courses")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "courses"
                   ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>courses ({currentData.courses?.length || 0})</span>
+              <span>Cursos ({currentData.courses?.length || 0})</span>
             </button>
 
             <button
               onClick={() => setActiveTab("languages")}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap cursor-pointer ${
                 activeTab === "languages"
                   ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
               <LanguagesIcon className="w-4 h-4" />
-              <span>languages ({currentData.languages?.length || 0})</span>
+              <span>Idiomas ({currentData.languages?.length || 0})</span>
             </button>
-
-            <div className="pt-2 mt-2 border-t border-slate-800/80">
-              <button
-                onClick={() => setActiveTab("json")}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all text-left whitespace-nowrap w-full ${
-                  activeTab === "json"
-                    ? "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-                    : "text-slate-500 hover:text-slate-300 hover:bg-slate-800/40"
-                }`}
-              >
-                <FileCode className="w-4 h-4" />
-                <span>Modo JSON Avanzado</span>
-              </button>
-            </div>
           </nav>
-        </aside>
 
-        {/* Content Area */}
-        <main className="flex-1 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 relative">
+        {/* Sidebar Footer (Desktop Sync & Logout) */}
+        <div className="hidden md:flex flex-col gap-2 p-3 border-t border-zinc-800">
+          {saving && (
+            <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-300">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-400" />
+              <span>Sincronizando...</span>
+            </div>
+          )}
+          <button
+            onClick={() => {
+              openConfirm({
+                title: "¿Cerrar sesión?",
+                description: "Saldrás de Mateo Padilla Studio.",
+                variant: "warning",
+                confirmText: "Cerrar Sesión",
+                onConfirm: async () => {
+                  closeConfirm();
+                  await signOut(auth);
+                },
+              });
+            }}
+            className="w-full flex items-center gap-2 px-2.5 py-2 rounded-md text-xs font-medium text-zinc-400 hover:text-red-400 hover:bg-red-950/50 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Full-width Main Workspace */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {statusMessage && (
+          <div
+            role="status"
+            className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-md border text-xs font-medium shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200 ${
+              statusMessage.type === "success"
+                ? "bg-zinc-900 border-zinc-800 text-zinc-100"
+                : "bg-red-950 border-red-900 text-red-200"
+            }`}
+          >
+            {statusMessage.type === "success" ? (
+              <Check className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
+            ) : (
+              <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-400" />
+            )}
+            <span>{statusMessage.text}</span>
+            <button
+              onClick={() => setStatusMessage(null)}
+              className="text-zinc-400 hover:text-zinc-50 ml-1 cursor-pointer"
+              aria-label="Cerrar"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {/* Content Area (100% available width) */}
+        <main className="flex-1 w-full p-4 sm:p-6 lg:p-8 relative">
           {/* ========================================================= */}
           {/* TAB 1: PROJECTS */}
           {/* ========================================================= */}
           {activeTab === "projects" && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-5">
                 <div>
-                  <h2 className="text-lg font-bold text-white">
-                    Módulo: projects ({activeLang.toUpperCase()})
+                  <h2 className="text-2xl font-semibold tracking-tight text-zinc-50">
+                    Proyectos
                   </h2>
-                  <p className="text-xs text-slate-400">
-                    Ruta de almacenamiento: <code className="text-blue-400">projects/&#123;projectId&#125;/images/</code>
+                  <p className="text-sm text-zinc-400 mt-1">
+                    Arrastra las filas para reordenar o haz clic en editar para gestionar cada proyecto.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <LanguageTabSelector size="sm" />
                   <button
                     onClick={handleAddProject}
-                    className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-md transition-all cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-4 text-xs font-medium transition-colors cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Nuevo Proyecto</span>
@@ -1088,318 +1123,270 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* Projects Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {currentData.projects?.map((project, idx) => (
-                  <div
-                    key={project.id || idx}
-                    className="bg-slate-800/60 border border-slate-700/60 rounded-xl overflow-hidden hover:border-slate-600 transition-all flex flex-col group"
-                  >
-                    <div className="relative h-40 w-full bg-slate-900 overflow-hidden">
-                      {project.image ? (
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          unoptimized
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="h-full flex items-center justify-center text-slate-600 text-xs">
-                          Sin imagen
+              {/* Projects Table */}
+              <AdminDataTable
+                items={currentData.projects || []}
+                keyExtractor={(project, idx) => String(project.id || idx)}
+                emptyMessage="No hay proyectos registrados todavía."
+                onMove={handleMoveProject}
+                onReorder={handleReorderProjects}
+                onEdit={(_project, idx) => setEditingProjectIndex(idx)}
+                onDelete={(_project, idx) => handleDeleteProject(idx)}
+                columns={[
+                  {
+                    key: "project",
+                    header: "Proyecto",
+                    render: (project) => (
+                      <div className="flex items-center gap-4 min-w-[260px]">
+                        <div className="relative w-16 h-11 rounded-md overflow-hidden bg-zinc-900 border border-zinc-800 shrink-0">
+                          {project.image ? (
+                            <Image
+                              src={project.image}
+                              alt=""
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-xs text-zinc-600">
+                              —
+                            </div>
+                          )}
                         </div>
-                      )}
-                      <div className="absolute top-2 right-2 flex items-center gap-1 bg-slate-950/80 backdrop-blur-sm p-1 rounded-lg border border-white/10">
-                        <button
-                          onClick={() => handleMoveProject(idx, "up")}
-                          disabled={idx === 0}
-                          title="Subir posición"
-                          className="p-1 hover:text-blue-400 disabled:opacity-30"
-                        >
-                          <ArrowUp className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => handleMoveProject(idx, "down")}
-                          disabled={idx === (currentData.projects?.length || 0) - 1}
-                          title="Bajar posición"
-                          className="p-1 hover:text-blue-400 disabled:opacity-30"
-                        >
-                          <ArrowDown className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteProject(idx)}
-                          title="Eliminar"
-                          className="p-1 hover:text-red-400"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <div className="absolute bottom-2 left-2 bg-slate-900/90 text-slate-200 text-[10px] font-semibold px-2 py-0.5 rounded-md border border-slate-700">
-                        {project.sector || "General"}
-                      </div>
-                    </div>
-
-                    <div className="p-4 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="font-semibold text-white text-sm line-clamp-1">{project.title}</h3>
-                        <p className="text-xs text-slate-400 line-clamp-2 mt-1">{project.description}</p>
-                        {project.impact && (
-                          <p className="text-[11px] text-emerald-400 mt-2 line-clamp-1 font-medium">
-                            <span className="text-slate-400 font-normal">Impacto:</span> {project.impact}
+                        <div className="min-w-0">
+                          <p className="font-medium text-sm text-zinc-50 truncate max-w-[320px]">
+                            {project.title}
                           </p>
+                          <p className="text-xs text-zinc-400 truncate max-w-[320px] mt-0.5">
+                            {project.description || "Sin descripción"}
+                          </p>
+                        </div>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: "origin",
+                    header: "Origen",
+                    render: (project) => (
+                      <div className="flex flex-col gap-0.5 whitespace-nowrap">
+                        <span className="text-sm text-zinc-200 font-medium">
+                          {project.ownership === "third_party" ? "Terceros" : "Propio"}
+                        </span>
+                        {project.company && (
+                          <span className="text-xs text-zinc-400">{project.company}</span>
                         )}
                       </div>
-
-                      <div className="mt-4 pt-3 border-t border-slate-700/50 flex items-center justify-between">
-                        <div className="flex flex-wrap gap-1 max-w-[70%]">
-                          {project.tech?.slice(0, 3).map((t, ti) => (
-                            <span key={ti} className="text-[10px] bg-slate-700/60 text-slate-300 px-1.5 py-0.5 rounded">
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                        <button
-                          onClick={() => setEditingProjectIndex(idx)}
-                          className="text-xs text-blue-400 hover:text-blue-300 font-semibold"
-                        >
-                          Editar →
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Edit Modal */}
-              {editingProjectIndex !== null && currentData.projects?.[editingProjectIndex] && (
-                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                  <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                      <div>
-                        <h3 className="font-bold text-white text-base">
-                          Editar Proyecto #{editingProjectIndex + 1}
-                        </h3>
-                        <p className="text-[11px] text-slate-400">
-                          Editando versión en{" "}
-                          <span className="font-semibold text-blue-400">
-                            {activeLang === "es" ? "🇪🇸 Español" : "🇺🇸 English"}
+                    ),
+                  },
+                  {
+                    key: "sector",
+                    header: "Sector",
+                    render: (project) => (
+                      <span className="text-sm text-zinc-300 whitespace-nowrap">
+                        {project.sector || "General"}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "tech",
+                    header: "Tecnologías",
+                    render: (project) => (
+                      <div className="flex flex-wrap gap-1.5 max-w-[260px]">
+                        {(project.tech || []).slice(0, 3).map((t, ti) => (
+                          <span
+                            key={ti}
+                            className="text-xs bg-zinc-900 text-zinc-300 px-2 py-0.5 rounded-md border border-zinc-800"
+                          >
+                            {t}
                           </span>
+                        ))}
+                        {(project.tech || []).length > 3 && (
+                          <span className="text-xs text-zinc-500 self-center">
+                            +{(project.tech || []).length - 3}
+                          </span>
+                        )}
+                      </div>
+                    ),
+                  },
+                ]}
+              />
+
+              {/* Edit Modal (2-column wide layout, unified gallery) */}
+              {editingProjectIndex !== null && currentData.projects?.[editingProjectIndex] && (
+                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
+                  <div className="bg-zinc-950 border border-zinc-800 rounded-lg max-w-6xl w-[95vw] p-7 space-y-6 shadow-2xl">
+                    {/* Modal Header */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+                      <div>
+                        <h3 className="font-semibold text-zinc-50 text-base tracking-tight">
+                          Editar Proyecto
+                        </h3>
+                        <p className="text-xs text-zinc-400">
+                          {currentData.projects[editingProjectIndex].title || "Sin título"}
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
                         <LanguageTabSelector size="sm" />
                         <button
                           onClick={() => setEditingProjectIndex(null)}
-                          className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900 transition-colors cursor-pointer"
                           title="Cerrar"
                         >
-                          <X className="w-5 h-5" />
+                          <X className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">Título del Proyecto</label>
-                        <input
-                          type="text"
-                          value={currentData.projects[editingProjectIndex].title}
-                          onChange={(e) => updateProjectField(editingProjectIndex, "title", e.target.value)}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">Sector / Categoría</label>
-                        <input
-                          type="text"
-                          value={currentData.projects[editingProjectIndex].sector || ""}
-                          onChange={(e) => updateProjectField(editingProjectIndex, "sector", e.target.value)}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">Descripción</label>
-                      <textarea
-                        rows={3}
-                        value={currentData.projects[editingProjectIndex].description}
-                        onChange={(e) => updateProjectField(editingProjectIndex, "description", e.target.value)}
-                        className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs text-white resize-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">Impacto / Métrica</label>
-                      <input
-                        type="text"
-                        value={currentData.projects[editingProjectIndex].impact}
-                        onChange={(e) => updateProjectField(editingProjectIndex, "impact", e.target.value)}
-                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                      />
-                    </div>
-
-                    {/* Image Management: Cover & Slider Gallery */}
-                    <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                            <Upload className="w-3.5 h-3.5 text-blue-400" />
-                            <span>Portada Principal del Proyecto</span>
-                          </label>
-                          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                            🌐 Media Global
-                          </span>
-                        </div>
-                        <span className="text-[11px] text-slate-400 font-mono">
-                          projects/{currentData.projects[editingProjectIndex].id}/images/
-                        </span>
-                      </div>
-
-                      {currentData.projects[editingProjectIndex].image && (
-                        <div className="relative h-36 w-full rounded-lg overflow-hidden bg-slate-900 border border-slate-700 group">
-                          <Image
-                            src={currentData.projects[editingProjectIndex].image}
-                            alt="Portada Preview"
-                            fill
-                            unoptimized
-                            className="object-cover"
-                          />
-                          <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-md bg-blue-600/90 text-white text-[10px] font-mono font-bold shadow-xs">
-                            ⭐ Portada Actual
+                    {/* 2-Column Body */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                      {/* Left Column: Project Details (7 cols) */}
+                      <div className="lg:col-span-7 space-y-3.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                          <div>
+                            <label className="block text-xs font-medium text-zinc-300 mb-1">Título</label>
+                            <input
+                              type="text"
+                              value={currentData.projects[editingProjectIndex].title}
+                              onChange={(e) => updateProjectField(editingProjectIndex, "title", e.target.value)}
+                              className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-medium text-zinc-300 mb-1">Sector</label>
+                            <input
+                              type="text"
+                              value={currentData.projects[editingProjectIndex].sector || ""}
+                              onChange={(e) => updateProjectField(editingProjectIndex, "sector", e.target.value)}
+                              className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                            />
                           </div>
                         </div>
-                      )}
 
-                      <div className="flex flex-col sm:flex-row gap-2">
-                        <input
-                          type="file"
-                          ref={projectFileInputRef}
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              handleProjectImageUpload(e.target.files[0]);
-                            }
-                          }}
-                        />
-                        <button
-                          type="button"
-                          disabled={uploadingImage}
-                          onClick={() => projectFileInputRef.current?.click()}
-                          className="flex items-center justify-center gap-2 bg-blue-600/30 hover:bg-blue-600/50 border border-blue-500/40 text-blue-300 px-4 py-2 rounded-xl text-xs font-semibold transition-all disabled:opacity-50"
-                        >
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>{uploadingImage ? `Subiendo (${uploadProgress}%)...` : "Subir Portada"}</span>
-                        </button>
-                        <input
-                          type="text"
-                          value={currentData.projects[editingProjectIndex].image}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            updateProjectField(editingProjectIndex, "image", val);
-                            const currentImgs = currentData.projects[editingProjectIndex].images || [];
-                            if (val && !currentImgs.includes(val)) {
-                              updateProjectField(editingProjectIndex, "images", [val, ...currentImgs]);
-                            }
-                          }}
-                          placeholder="O escribe una URL de portada..."
-                          className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                        />
-                      </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                          <div>
+                            <label className="block text-xs font-medium text-zinc-300 mb-1">Tipo de Software</label>
+                            <select
+                              value={currentData.projects[editingProjectIndex].ownership || "own"}
+                              onChange={(e) => {
+                                const val = e.target.value as "own" | "third_party";
+                                updateProjectField(editingProjectIndex, "ownership", val);
+                                if (val === "own") {
+                                  updateProjectField(editingProjectIndex, "company", "");
+                                }
+                              }}
+                              className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                            >
+                              <option value="own">Software propio</option>
+                              <option value="third_party">Para terceros / Cliente</option>
+                            </select>
+                          </div>
 
-                      {/* Multiple Gallery Images for Slider */}
-                      <div className="pt-3 border-t border-slate-700/80 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                            <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>Galería Deslizable (Slides interactivos)</span>
-                          </label>
-                          <span className="text-[11px] text-slate-400 font-mono">
-                            {(currentData.projects[editingProjectIndex].images || []).length} imágenes
-                          </span>
-                        </div>
-
-                        {/* Existing Gallery Thumbnails */}
-                        {(currentData.projects[editingProjectIndex].images || []).length > 0 && (
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                            {(currentData.projects[editingProjectIndex].images || []).map((imgUrl, imgIdx) => {
-                              const isCover =
-                                currentData.projects[editingProjectIndex].image === imgUrl;
-                              return (
-                                <div
-                                  key={imgIdx}
-                                  className={`relative group rounded-lg overflow-hidden border bg-slate-900 transition-all ${
-                                    isCover
-                                      ? "border-blue-500 ring-2 ring-blue-500/30"
-                                      : "border-slate-700 hover:border-slate-500"
-                                  }`}
+                          {currentData.projects[editingProjectIndex].ownership === "third_party" && (
+                            <div>
+                              <label className="block text-xs font-medium text-zinc-300 mb-1">
+                                Empresa / Cliente
+                              </label>
+                              <div className="flex gap-1.5">
+                                <select
+                                  value={currentData.projects[editingProjectIndex].company || ""}
+                                  onChange={(e) => updateProjectField(editingProjectIndex, "company", e.target.value)}
+                                  className="flex-1 min-w-0 h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
                                 >
-                                  <div className="relative h-20 w-full">
-                                    <Image
-                                      src={imgUrl}
-                                      alt={`Slide ${imgIdx + 1}`}
-                                      fill
-                                      unoptimized
-                                      className="object-cover"
-                                    />
-                                    {isCover && (
-                                      <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] font-mono font-bold shadow-xs">
-                                        ⭐ Portada
-                                      </div>
+                                  <option value="">Seleccionar cliente...</option>
+                                  {(currentData.clients || []).map((c) => (
+                                    <option key={c.id} value={c.name}>
+                                      {c.name}
+                                    </option>
+                                  ))}
+                                  {currentData.projects[editingProjectIndex].company &&
+                                    !(currentData.clients || []).some(
+                                      (c) => c.name === currentData.projects[editingProjectIndex].company
+                                    ) && (
+                                      <option value={currentData.projects[editingProjectIndex].company}>
+                                        {currentData.projects[editingProjectIndex].company}
+                                      </option>
                                     )}
-                                  </div>
+                                </select>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setQuickClientModal({ isOpen: true, name: "", logo: "", website: "" })
+                                  }
+                                  title="Crear nuevo cliente"
+                                  className="inline-flex h-9 items-center justify-center gap-1 rounded-md border border-zinc-800 bg-zinc-950 hover:bg-zinc-800 px-2.5 text-xs font-medium text-zinc-200 cursor-pointer shrink-0 transition-colors"
+                                >
+                                  <Plus className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
 
-                                  <div className="p-1.5 bg-slate-800/95 flex items-center justify-between gap-1 text-[10px]">
-                                    {!isCover ? (
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          updateProjectField(editingProjectIndex, "image", imgUrl)
-                                        }
-                                        className="text-blue-400 hover:text-blue-300 hover:underline cursor-pointer"
-                                      >
-                                        Hacer portada
-                                      </button>
-                                    ) : (
-                                      <span className="text-slate-400 font-mono">Principal</span>
-                                    )}
+                        <div>
+                          <label className="block text-xs font-medium text-zinc-300 mb-1">Descripción</label>
+                          <textarea
+                            rows={3}
+                            value={currentData.projects[editingProjectIndex].description}
+                            onChange={(e) => updateProjectField(editingProjectIndex, "description", e.target.value)}
+                            className="w-full bg-zinc-900 border border-zinc-800 rounded-md p-2.5 text-xs text-zinc-100 resize-none focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                          />
+                        </div>
 
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        openConfirm({
-                                          title: "¿Quitar imagen del carrusel?",
-                                          description: "Esta imagen ya no estará en los slides del proyecto en ningún idioma.",
-                                          variant: "danger",
-                                          confirmText: "Quitar Imagen",
-                                          onConfirm: () => {
-                                            const updated = (
-                                              currentData.projects[editingProjectIndex].images || []
-                                            ).filter((_, i) => i !== imgIdx);
-                                            updateProjectField(editingProjectIndex, "images", updated);
-                                            // If removing the cover, set new cover to first remaining
-                                            if (isCover && updated.length > 0) {
-                                              updateProjectField(editingProjectIndex, "image", updated[0]);
-                                            }
-                                            closeConfirm();
-                                          },
-                                        });
-                                      }}
-                                      className="text-red-400 hover:text-red-300 p-1 cursor-pointer"
-                                      title="Eliminar de galería"
-                                    >
-                                      <Trash2 className="w-3 h-3" />
-                                    </button>
-                                  </div>
-                                </div>
-                              );
-                            })}
+                        <div>
+                          <label className="block text-xs font-medium text-zinc-300 mb-1">Impacto / Resultado</label>
+                          <input
+                            type="text"
+                            value={currentData.projects[editingProjectIndex].impact}
+                            onChange={(e) => updateProjectField(editingProjectIndex, "impact", e.target.value)}
+                            className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                          <div>
+                            <label className="block text-xs font-medium text-zinc-300 mb-1">
+                              Tecnologías (separadas por coma)
+                            </label>
+                            <input
+                              type="text"
+                              value={currentData.projects[editingProjectIndex].tech?.join(", ") || ""}
+                              onChange={(e) =>
+                                updateProjectField(
+                                  editingProjectIndex,
+                                  "tech",
+                                  e.target.value.split(",").map((s) => s.trim()).filter(Boolean)
+                                )
+                              }
+                              className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                            />
                           </div>
-                        )}
+                          <div>
+                            <label className="block text-xs font-medium text-zinc-300 mb-1">URL del Proyecto</label>
+                            <input
+                              type="text"
+                              value={currentData.projects[editingProjectIndex].demo}
+                              onChange={(e) => updateProjectField(editingProjectIndex, "demo", e.target.value)}
+                              placeholder="https://..."
+                              className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                            />
+                          </div>
+                        </div>
+                      </div>
 
-                        {/* Add to Gallery Controls */}
-                        <div className="flex flex-col sm:flex-row gap-2">
+                      {/* Right Column: Unified Gallery (5 cols) */}
+                      <div className="lg:col-span-5 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 space-y-3.5">
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-medium text-zinc-200 flex items-center gap-1.5">
+                            <ImageIcon className="w-3.5 h-3.5 text-zinc-400" />
+                            <span>Galería de Imágenes</span>
+                          </label>
+                          <span className="text-[11px] text-zinc-400 font-mono">
+                            {(currentData.projects[editingProjectIndex].images || []).length} img
+                          </span>
+                        </div>
+
+                        {/* Upload / Add URL controls */}
+                        <div className="flex gap-2">
                           <input
                             type="file"
                             ref={projectGalleryInputRef}
@@ -1408,6 +1395,7 @@ export default function AdminPage() {
                             onChange={(e) => {
                               if (e.target.files?.[0]) {
                                 handleProjectGalleryUpload(e.target.files[0]);
+                                e.target.value = "";
                               }
                             }}
                           />
@@ -1415,89 +1403,136 @@ export default function AdminPage() {
                             type="button"
                             disabled={uploadingImage}
                             onClick={() => projectGalleryInputRef.current?.click()}
-                            className="flex items-center justify-center gap-2 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-300 px-3 py-2 rounded-xl text-xs font-semibold transition-all disabled:opacity-50"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-3 text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer shrink-0"
                           >
-                            <Plus className="w-3.5 h-3.5" />
-                            <span>Subir Slide</span>
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>{uploadingImage ? `${uploadProgress}%` : "Subir"}</span>
                           </button>
 
-                          <div className="flex-1 flex gap-1.5">
-                            <input
-                              type="text"
-                              value={newGalleryUrl}
-                              onChange={(e) => setNewGalleryUrl(e.target.value)}
-                              placeholder="O pega URL para nuevo slide..."
-                              className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (!newGalleryUrl.trim()) return;
-                                const currentImgs =
-                                  currentData.projects[editingProjectIndex].images || [];
-                                if (!currentImgs.includes(newGalleryUrl.trim())) {
-                                  updateProjectField(editingProjectIndex, "images", [
-                                    ...currentImgs,
-                                    newGalleryUrl.trim(),
-                                  ]);
-                                }
-                                setNewGalleryUrl("");
-                              }}
-                              className="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition-colors cursor-pointer"
-                            >
-                              Agregar
-                            </button>
-                          </div>
+                          <input
+                            type="text"
+                            value={newGalleryUrl}
+                            onChange={(e) => setNewGalleryUrl(e.target.value)}
+                            placeholder="O pega URL..."
+                            className="flex-1 min-w-0 h-9 bg-zinc-950 border border-zinc-800 rounded-md px-2.5 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const url = newGalleryUrl.trim();
+                              if (!url) return;
+                              const currentImgs = currentData.projects[editingProjectIndex].images || [];
+                              if (!currentImgs.includes(url)) {
+                                updateProjectField(editingProjectIndex, "images", [...currentImgs, url]);
+                              }
+                              if (!currentData.projects[editingProjectIndex].image) {
+                                updateProjectField(editingProjectIndex, "image", url);
+                              }
+                              setNewGalleryUrl("");
+                            }}
+                            className="inline-flex h-9 items-center justify-center rounded-md border border-zinc-800 bg-zinc-950 hover:bg-zinc-800 px-3 text-xs font-medium text-zinc-200 transition-colors cursor-pointer shrink-0"
+                          >
+                            +
+                          </button>
                         </div>
+
+                        {/* Gallery Grid */}
+                        {(currentData.projects[editingProjectIndex].images || []).length === 0 ? (
+                          <div className="h-64 rounded-md border border-dashed border-zinc-800 flex flex-col items-center justify-center text-center p-4 text-zinc-500 text-xs">
+                            <ImageIcon className="w-7 h-7 mb-2 opacity-40" />
+                            <span>Sube imágenes a la galería y marca cualquiera como portada.</span>
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1">
+                            {(currentData.projects[editingProjectIndex].images || []).map((imgUrl, imgIdx) => {
+                              const isCover = currentData.projects[editingProjectIndex].image === imgUrl;
+                              return (
+                                <div
+                                  key={imgIdx}
+                                  className={`relative rounded-md overflow-hidden border bg-zinc-950 transition-all ${
+                                    isCover ? "border-zinc-200 ring-1 ring-zinc-200/40" : "border-zinc-800"
+                                  }`}
+                                >
+                                  <div className="relative h-32 w-full">
+                                    <Image
+                                      src={imgUrl}
+                                      alt=""
+                                      fill
+                                      unoptimized
+                                      className="object-cover"
+                                    />
+                                    {isCover && (
+                                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-950/90 border border-zinc-700 text-zinc-100 text-[10px] font-medium">
+                                        Portada
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="p-1.5 bg-zinc-900 flex items-center justify-between gap-1 text-[11px]">
+                                    {!isCover ? (
+                                      <button
+                                        type="button"
+                                        onClick={() => updateProjectField(editingProjectIndex, "image", imgUrl)}
+                                        className="text-zinc-300 hover:text-zinc-50 hover:underline cursor-pointer"
+                                      >
+                                        Hacer portada
+                                      </button>
+                                    ) : (
+                                      <span className="text-zinc-500">Principal</span>
+                                    )}
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        openConfirm({
+                                          title: "¿Quitar imagen de la galería?",
+                                          description: "Esta imagen se quitará del proyecto en todos los idiomas.",
+                                          variant: "danger",
+                                          confirmText: "Quitar",
+                                          onConfirm: () => {
+                                            const updated = (
+                                              currentData.projects[editingProjectIndex].images || []
+                                            ).filter((_, i) => i !== imgIdx);
+                                            updateProjectField(editingProjectIndex, "images", updated);
+                                            if (isCover) {
+                                              updateProjectField(editingProjectIndex, "image", updated[0] || "");
+                                            }
+                                            closeConfirm();
+                                          },
+                                        });
+                                      }}
+                                      className="text-zinc-400 hover:text-red-400 p-1 cursor-pointer"
+                                      title="Eliminar"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">
-                        Tecnologías (separadas por coma)
-                      </label>
-                      <input
-                        type="text"
-                        value={currentData.projects[editingProjectIndex].tech?.join(", ") || ""}
-                        onChange={(e) =>
-                          updateProjectField(
-                            editingProjectIndex,
-                            "tech",
-                            e.target.value.split(",").map((s) => s.trim()).filter(Boolean)
-                          )
-                        }
-                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">URL de Demo</label>
-                        <input
-                          type="text"
-                          value={currentData.projects[editingProjectIndex].demo}
-                          onChange={(e) => updateProjectField(editingProjectIndex, "demo", e.target.value)}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">URL de Código</label>
-                        <input
-                          type="text"
-                          value={currentData.projects[editingProjectIndex].code}
-                          onChange={(e) => updateProjectField(editingProjectIndex, "code", e.target.value)}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-800 flex justify-end">
+                    {/* Modal Footer */}
+                    <div className="pt-4 border-t border-zinc-800 flex items-center justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditingProjectIndex(null)}
-                        className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-xs font-semibold"
+                        className="inline-flex h-9 items-center justify-center rounded-md border border-zinc-800 bg-zinc-950 px-4 text-xs font-medium text-zinc-200 hover:bg-zinc-900 hover:text-zinc-50 cursor-pointer transition-colors"
                       >
-                        Listo
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={async () => {
+                          await handleSaveToFirestore();
+                          setEditingProjectIndex(null);
+                        }}
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-5 text-xs font-medium cursor-pointer disabled:opacity-50 transition-colors"
+                      >
+                        <Save className="w-3.5 h-3.5" />
+                        <span>{saving ? "Guardando..." : "Guardar Proyecto"}</span>
                       </button>
                     </div>
                   </div>
@@ -1527,7 +1562,7 @@ export default function AdminPage() {
                   {currentData.personal?.profilePhoto ? (
                     <Image
                       src={currentData.personal.profilePhoto}
-                      alt="Profile"
+                      alt=""
                       fill
                       unoptimized
                       className="object-cover"
@@ -1813,6 +1848,7 @@ export default function AdminPage() {
                         ...prev,
                         experience: [newExpEn, ...(prev.experience || [])],
                       }));
+                      setEditingExpIndex(0);
                     }}
                     className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
                   >
@@ -1822,150 +1858,225 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="space-y-4">
-                {currentData.experience?.map((exp, idx) => (
-                  <div key={idx} className="bg-slate-800/60 border border-slate-700 p-4 rounded-xl space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-blue-400">Empleo #{idx + 1}</span>
-                      <button
-                        onClick={() => {
-                          openConfirm({
-                            title: "¿Eliminar experiencia laboral?",
-                            description: "Esta acción eliminará el registro de trayectoria laboral en todos los idiomas de forma permanente.",
-                            detail: `${exp.position || "Cargo"} en ${exp.company || "Empresa"} (${exp.period || ""})`,
-                            variant: "danger",
-                            confirmText: "Eliminar Empleo",
-                            onConfirm: () => {
-                              if (exp.id) {
-                                const updated = portfolioService.deleteExperience(exp.id, { es: dataEs, en: dataEn });
-                                setDataEs(updated.es);
-                                setDataEn(updated.en);
-                              } else {
-                                setDataEs((prev) => ({
-                                  ...prev,
-                                  experience: (prev.experience || []).filter((_, i) => i !== idx),
-                                }));
-                                setDataEn((prev) => ({
-                                  ...prev,
-                                  experience: (prev.experience || []).filter((_, i) => i !== idx),
-                                }));
-                              }
-                              closeConfirm();
-                            },
-                          });
-                        }}
-                        className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" /> Eliminar
-                      </button>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <AdminDataTable
+                items={currentData.experience || []}
+                keyExtractor={(exp, idx) => String(exp.id || idx)}
+                emptyMessage="No hay experiencias laborales registradas."
+                onEdit={(_exp, idx) => setEditingExpIndex(idx)}
+                onDelete={(exp, idx) => {
+                  openConfirm({
+                    title: "¿Eliminar experiencia laboral?",
+                    description: "Esta acción eliminará el registro de trayectoria laboral en todos los idiomas de forma permanente.",
+                    detail: `${exp.position || "Cargo"} en ${exp.company || "Empresa"} (${exp.period || ""})`,
+                    variant: "danger",
+                    confirmText: "Eliminar Empleo",
+                    onConfirm: () => {
+                      if (exp.id) {
+                        const updated = portfolioService.deleteExperience(exp.id, { es: dataEs, en: dataEn });
+                        setDataEs(updated.es);
+                        setDataEn(updated.en);
+                      } else {
+                        setDataEs((prev) => ({
+                          ...prev,
+                          experience: (prev.experience || []).filter((_, i) => i !== idx),
+                        }));
+                        setDataEn((prev) => ({
+                          ...prev,
+                          experience: (prev.experience || []).filter((_, i) => i !== idx),
+                        }));
+                      }
+                      if (editingExpIndex === idx) setEditingExpIndex(null);
+                      closeConfirm();
+                    },
+                  });
+                }}
+                columns={[
+                  {
+                    key: "role",
+                    header: "Cargo / Empresa",
+                    render: (exp) => (
                       <div>
-                        <label className="block text-[11px] text-slate-400 mb-1">Empresa</label>
-                        <input
-                          type="text"
-                          value={exp.company}
+                        <p className="font-semibold text-white">{exp.position || "Sin cargo"}</p>
+                        <p className="text-[11px] text-slate-400">{exp.company || "Sin empresa"}</p>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: "period",
+                    header: "Período",
+                    render: (exp) => (
+                      <span className="text-xs font-mono text-slate-300 whitespace-nowrap">
+                        {exp.period || "—"}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "location",
+                    header: "Ubicación",
+                    render: (exp) => (
+                      <span className="text-xs text-slate-400">{exp.location || "—"}</span>
+                    ),
+                  },
+                  {
+                    key: "achievements",
+                    header: "Logros",
+                    render: (exp) => (
+                      <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[11px] text-slate-300">
+                        {(exp.achievements || []).length} logros
+                      </span>
+                    ),
+                  },
+                ]}
+              />
+
+              {/* Experience Edit Modal */}
+              {editingExpIndex !== null && currentData.experience?.[editingExpIndex] && (() => {
+                const exp = currentData.experience[editingExpIndex];
+                const idx = editingExpIndex;
+                return (
+                  <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <h3 className="font-bold text-white text-base">
+                          Editar Experiencia ({activeLang.toUpperCase()})
+                        </h3>
+                        <div className="flex items-center gap-2">
+                          <LanguageTabSelector size="sm" />
+                          <button
+                            onClick={() => setEditingExpIndex(null)}
+                            className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer"
+                          >
+                            <X className="w-5 h-5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Empresa</label>
+                          <input
+                            type="text"
+                            value={exp.company}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const updated = [...prev.experience];
+                                updated[idx] = { ...updated[idx], company: val };
+                                return { ...prev, experience: updated };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Cargo</label>
+                          <input
+                            type="text"
+                            value={exp.position}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const updated = [...prev.experience];
+                                updated[idx] = { ...updated[idx], position: val };
+                                return { ...prev, experience: updated };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Periodo</label>
+                          <input
+                            type="text"
+                            value={exp.period}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const updated = [...prev.experience];
+                                updated[idx] = { ...updated[idx], period: val };
+                                return { ...prev, experience: updated };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Ubicación</label>
+                          <input
+                            type="text"
+                            value={exp.location}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const updated = [...prev.experience];
+                                updated[idx] = { ...updated[idx], location: val };
+                                return { ...prev, experience: updated };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-slate-400 mb-1">Descripción</label>
+                        <textarea
+                          rows={2}
+                          value={exp.description}
                           onChange={(e) => {
                             const val = e.target.value;
                             setCurrentData((prev) => {
                               const updated = [...prev.experience];
-                              updated[idx] = { ...updated[idx], company: val };
+                              updated[idx] = { ...updated[idx], description: val };
                               return { ...prev, experience: updated };
                             });
                           }}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                          className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white resize-none"
                         />
                       </div>
+
                       <div>
-                        <label className="block text-[11px] text-slate-400 mb-1">Cargo</label>
-                        <input
-                          type="text"
-                          value={exp.position}
+                        <label className="block text-[11px] text-slate-400 mb-1">Logros (uno por línea)</label>
+                        <textarea
+                          rows={4}
+                          value={exp.achievements?.join("\n") || ""}
                           onChange={(e) => {
-                            const val = e.target.value;
+                            const val = e.target.value.split("\n");
                             setCurrentData((prev) => {
                               const updated = [...prev.experience];
-                              updated[idx] = { ...updated[idx], position: val };
+                              updated[idx] = { ...updated[idx], achievements: val };
                               return { ...prev, experience: updated };
                             });
                           }}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                          className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white font-mono"
                         />
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-[11px] text-slate-400 mb-1">Periodo</label>
-                        <input
-                          type="text"
-                          value={exp.period}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setCurrentData((prev) => {
-                              const updated = [...prev.experience];
-                              updated[idx] = { ...updated[idx], period: val };
-                              return { ...prev, experience: updated };
-                            });
+                      <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingExpIndex(null)}
+                          className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          disabled={saving}
+                          onClick={async () => {
+                            await handleSaveToFirestore();
+                            setEditingExpIndex(null);
                           }}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"
-                        />
+                          className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{saving ? "Guardando..." : "Guardar Empleo"}</span>
+                        </button>
                       </div>
-                      <div>
-                        <label className="block text-[11px] text-slate-400 mb-1">Ubicación</label>
-                        <input
-                          type="text"
-                          value={exp.location}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setCurrentData((prev) => {
-                              const updated = [...prev.experience];
-                              updated[idx] = { ...updated[idx], location: val };
-                              return { ...prev, experience: updated };
-                            });
-                          }}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Descripción</label>
-                      <textarea
-                        rows={2}
-                        value={exp.description}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setCurrentData((prev) => {
-                            const updated = [...prev.experience];
-                            updated[idx] = { ...updated[idx], description: val };
-                            return { ...prev, experience: updated };
-                          });
-                        }}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white resize-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Logros (uno por línea)</label>
-                      <textarea
-                        rows={3}
-                        value={exp.achievements?.join("\n") || ""}
-                        onChange={(e) => {
-                          const val = e.target.value.split("\n");
-                          setCurrentData((prev) => {
-                            const updated = [...prev.experience];
-                            updated[idx] = { ...updated[idx], achievements: val };
-                            return { ...prev, experience: updated };
-                          });
-                        }}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white font-mono"
-                      />
                     </div>
                   </div>
-                ))}
-              </div>
+                );
+              })()}
             </div>
           )}
 
@@ -2090,19 +2201,90 @@ export default function AdminPage() {
                 }}
               />
 
-              <div className="space-y-4">
-                {currentData.certifications?.map((rawCert, idx) => {
-                  const cert = getCertObject(rawCert, idx);
-                  return (
-                    <div key={idx} className="bg-slate-800/60 border border-slate-700 p-4 rounded-xl space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-blue-400">Certificación #{idx + 1}</span>
-                        <button
-                          onClick={() => handleDeleteCertificate(idx)}
-                          className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 cursor-pointer"
+              <AdminDataTable
+                items={(currentData.certifications || []).map((raw, i) => getCertObject(raw, i))}
+                keyExtractor={(cert, idx) => String(cert.id || idx)}
+                emptyMessage="No hay certificaciones registradas."
+                onEdit={(_cert, idx) => setEditingCertIndex(idx)}
+                onDelete={(_cert, idx) => handleDeleteCertificate(idx)}
+                columns={[
+                  {
+                    key: "cert",
+                    header: "Certificación",
+                    render: (cert) => (
+                      <div className="flex items-center gap-3 min-w-[200px]">
+                        <div className="w-10 h-8 rounded-md overflow-hidden bg-slate-900 border border-slate-800 shrink-0 flex items-center justify-center">
+                          {cert.image ? (
+                            <img src={cert.image} alt="" className="w-full h-full object-cover" />
+                          ) : (
+                            <Award className="w-4 h-4 text-slate-600" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-white truncate max-w-[240px]">{cert.name}</p>
+                          <p className="text-[11px] text-slate-400 truncate max-w-[200px]">
+                            {cert.institution || "Sin institución"}
+                          </p>
+                        </div>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: "date",
+                    header: "Fecha",
+                    render: (cert) => (
+                      <span className="text-xs font-mono text-slate-300">{cert.date || "—"}</span>
+                    ),
+                  },
+                  {
+                    key: "media",
+                    header: "Archivos",
+                    render: (cert) => (
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded border ${
+                            cert.document
+                              ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                              : "bg-slate-800 text-slate-500 border-slate-700"
+                          }`}
                         >
-                          <Trash2 className="w-3.5 h-3.5" /> Eliminar
-                        </button>
+                          PDF
+                        </span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded border ${
+                            cert.image
+                              ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+                              : "bg-slate-800 text-slate-500 border-slate-700"
+                          }`}
+                        >
+                          IMG
+                        </span>
+                      </div>
+                    ),
+                  },
+                ]}
+              />
+
+              {/* Certificate Edit Modal */}
+              {editingCertIndex !== null && currentData.certifications?.[editingCertIndex] && (() => {
+                const idx = editingCertIndex;
+                const cert = getCertObject(currentData.certifications[idx], idx);
+                return (
+                  <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <h3 className="font-bold text-white text-base">
+                          Editar Certificación ({activeLang.toUpperCase()})
+                        </h3>
+                        <div className="flex items-center gap-2">
+                          <LanguageTabSelector size="sm" />
+                          <button
+                            onClick={() => setEditingCertIndex(null)}
+                            className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer"
+                          >
+                            <X className="w-5 h-5" />
+                          </button>
+                        </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2166,7 +2348,7 @@ export default function AdminPage() {
                             <div className="flex items-center gap-2.5 mt-2 p-1.5 rounded-lg bg-slate-950/70 border border-slate-800">
                               <img
                                 src={cert.image}
-                                alt="Miniatura"
+                                alt=""
                                 className="w-16 h-11 object-cover object-top rounded border border-slate-700 shrink-0"
                               />
                               <div className="flex-1 min-w-0 text-[11px]">
@@ -2249,10 +2431,32 @@ export default function AdminPage() {
                           )}
                         </div>
                       </div>
+
+                      <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingCertIndex(null)}
+                          className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          disabled={saving}
+                          onClick={async () => {
+                            await handleSaveToFirestore();
+                            setEditingCertIndex(null);
+                          }}
+                          className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{saving ? "Guardando..." : "Guardar Certificación"}</span>
+                        </button>
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
@@ -2279,6 +2483,7 @@ export default function AdminPage() {
                         ...prev,
                         courses: [newCourseEn, ...(prev.courses || [])],
                       }));
+                      setEditingCourseIndex(0);
                     }}
                     className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
                   >
@@ -2288,74 +2493,134 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                {currentData.courses?.map((course, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col sm:flex-row items-center gap-3 bg-slate-800/60 p-3 rounded-xl border border-slate-700"
-                  >
-                    <input
-                      type="text"
-                      value={course.name}
-                      placeholder="Nombre del curso"
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setCurrentData((prev) => {
-                          const list = [...prev.courses];
-                          list[idx] = { ...list[idx], name: val };
-                          return { ...prev, courses: list };
-                        });
-                      }}
-                      className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
-                    />
-                    <input
-                      type="text"
-                      value={course.institution}
-                      placeholder="Institución"
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setCurrentData((prev) => {
-                          const list = [...prev.courses];
-                          list[idx] = { ...list[idx], institution: val };
-                          return { ...prev, courses: list };
-                        });
-                      }}
-                      className="w-full sm:w-60 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
-                    />
-                    <button
-                      onClick={() => {
-                        openConfirm({
-                          title: "¿Eliminar curso?",
-                          description: "Esta acción eliminará el curso en todos los idiomas de forma permanente.",
-                          detail: `${course.name || "Curso"} • ${course.institution || "Institución"}`,
-                          variant: "danger",
-                          confirmText: "Eliminar Curso",
-                          onConfirm: () => {
-                            if (course.id) {
-                              const updated = portfolioService.deleteCourse(course.id, { es: dataEs, en: dataEn });
-                              setDataEs(updated.es);
-                              setDataEn(updated.en);
-                            } else {
-                              setDataEs((prev) => ({
-                                ...prev,
-                                courses: prev.courses.filter((_, i) => i !== idx),
-                              }));
-                              setDataEn((prev) => ({
-                                ...prev,
-                                courses: prev.courses.filter((_, i) => i !== idx),
-                              }));
-                            }
-                            closeConfirm();
-                          },
-                        });
-                      }}
-                      className="text-slate-400 hover:text-red-400 p-1 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+              <AdminDataTable
+                items={currentData.courses || []}
+                keyExtractor={(course, idx) => String(course.id || idx)}
+                emptyMessage="No hay cursos registrados."
+                onEdit={(_course, idx) => setEditingCourseIndex(idx)}
+                onDelete={(course, idx) => {
+                  openConfirm({
+                    title: "¿Eliminar curso?",
+                    description: "Esta acción eliminará el curso en todos los idiomas de forma permanente.",
+                    detail: `${course.name || "Curso"} • ${course.institution || "Institución"}`,
+                    variant: "danger",
+                    confirmText: "Eliminar Curso",
+                    onConfirm: () => {
+                      if (course.id) {
+                        const updated = portfolioService.deleteCourse(course.id, { es: dataEs, en: dataEn });
+                        setDataEs(updated.es);
+                        setDataEn(updated.en);
+                      } else {
+                        setDataEs((prev) => ({
+                          ...prev,
+                          courses: prev.courses.filter((_, i) => i !== idx),
+                        }));
+                        setDataEn((prev) => ({
+                          ...prev,
+                          courses: prev.courses.filter((_, i) => i !== idx),
+                        }));
+                      }
+                      if (editingCourseIndex === idx) setEditingCourseIndex(null);
+                      closeConfirm();
+                    },
+                  });
+                }}
+                columns={[
+                  {
+                    key: "name",
+                    header: "Curso",
+                    render: (course) => (
+                      <span className="font-semibold text-white">{course.name || "Sin nombre"}</span>
+                    ),
+                  },
+                  {
+                    key: "institution",
+                    header: "Institución",
+                    render: (course) => (
+                      <span className="text-slate-300">{course.institution || "—"}</span>
+                    ),
+                  },
+                ]}
+              />
+
+              {/* Course Edit Modal */}
+              {editingCourseIndex !== null && currentData.courses?.[editingCourseIndex] && (() => {
+                const course = currentData.courses[editingCourseIndex];
+                const idx = editingCourseIndex;
+                return (
+                  <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+                      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h3 className="font-bold text-white text-sm">Editar Curso ({activeLang.toUpperCase()})</h3>
+                        <div className="flex items-center gap-2">
+                          <LanguageTabSelector size="sm" />
+                          <button
+                            onClick={() => setEditingCourseIndex(null)}
+                            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Nombre del curso</label>
+                          <input
+                            type="text"
+                            value={course.name}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const list = [...prev.courses];
+                                list[idx] = { ...list[idx], name: val };
+                                return { ...prev, courses: list };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Institución</label>
+                          <input
+                            type="text"
+                            value={course.institution}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const list = [...prev.courses];
+                                list[idx] = { ...list[idx], institution: val };
+                                return { ...prev, courses: list };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                          />
+                        </div>
+                      </div>
+                      <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingCourseIndex(null)}
+                          className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          disabled={saving}
+                          onClick={async () => {
+                            await handleSaveToFirestore();
+                            setEditingCourseIndex(null);
+                          }}
+                          className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{saving ? "Guardando..." : "Guardar Curso"}</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })()}
             </div>
           )}
 
@@ -2382,6 +2647,7 @@ export default function AdminPage() {
                         ...prev,
                         languages: [newLangEn, ...(prev.languages || [])],
                       }));
+                      setEditingLangIndex(0);
                     }}
                     className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
                   >
@@ -2391,93 +2657,174 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {currentData.languages?.map((lang, idx) => (
-                  <div key={idx} className="bg-slate-800/60 p-4 rounded-xl border border-slate-700 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <input
-                        type="text"
-                        value={lang.name}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setCurrentData((prev) => {
-                            const list = [...prev.languages];
-                            list[idx] = { ...list[idx], name: val };
-                            return { ...prev, languages: list };
-                          });
-                        }}
-                        className="font-semibold text-white bg-transparent border-b border-slate-700 focus:border-blue-500 outline-none text-xs"
-                      />
-                      <button
-                        onClick={() => {
-                          openConfirm({
-                            title: "¿Eliminar idioma?",
-                            description: "Esta acción eliminará el idioma en todos los idiomas de forma permanente.",
-                            detail: `${lang.name || "Idioma"} (Nivel: ${lang.level || "N/A"})`,
-                            variant: "danger",
-                            confirmText: "Eliminar Idioma",
-                            onConfirm: () => {
-                              if (lang.id) {
-                                const updated = portfolioService.deleteLanguage(lang.id, { es: dataEs, en: dataEn });
-                                setDataEs(updated.es);
-                                setDataEn(updated.en);
-                              } else {
-                                setDataEs((prev) => ({
-                                  ...prev,
-                                  languages: (prev.languages || []).filter((_, i) => i !== idx),
-                                }));
-                                setDataEn((prev) => ({
-                                  ...prev,
-                                  languages: (prev.languages || []).filter((_, i) => i !== idx),
-                                }));
-                              }
-                              closeConfirm();
-                            },
-                          });
-                        }}
-                        className="text-slate-400 hover:text-red-400 p-1 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+              <AdminDataTable
+                items={currentData.languages || []}
+                keyExtractor={(lang, idx) => String(lang.id || idx)}
+                emptyMessage="No hay idiomas registrados."
+                onEdit={(_lang, idx) => setEditingLangIndex(idx)}
+                onDelete={(lang, idx) => {
+                  openConfirm({
+                    title: "¿Eliminar idioma?",
+                    description: "Esta acción eliminará el idioma en todos los idiomas de forma permanente.",
+                    detail: `${lang.name || "Idioma"} (Nivel: ${lang.level || "N/A"})`,
+                    variant: "danger",
+                    confirmText: "Eliminar Idioma",
+                    onConfirm: () => {
+                      if (lang.id) {
+                        const updated = portfolioService.deleteLanguage(lang.id, { es: dataEs, en: dataEn });
+                        setDataEs(updated.es);
+                        setDataEn(updated.en);
+                      } else {
+                        setDataEs((prev) => ({
+                          ...prev,
+                          languages: (prev.languages || []).filter((_, i) => i !== idx),
+                        }));
+                        setDataEn((prev) => ({
+                          ...prev,
+                          languages: (prev.languages || []).filter((_, i) => i !== idx),
+                        }));
+                      }
+                      if (editingLangIndex === idx) setEditingLangIndex(null);
+                      closeConfirm();
+                    },
+                  });
+                }}
+                columns={[
+                  {
+                    key: "name",
+                    header: "Idioma",
+                    render: (lang) => (
+                      <span className="font-semibold text-white">{lang.name || "Sin nombre"}</span>
+                    ),
+                  },
+                  {
+                    key: "level",
+                    header: "Nivel",
+                    render: (lang) => (
+                      <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[11px] text-slate-300">
+                        {lang.level || "—"}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "percentage",
+                    header: "Fluidez",
+                    render: (lang) => (
+                      <div className="flex items-center gap-2 min-w-[120px]">
+                        <div className="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                          <div
+                            className="h-full bg-blue-500 rounded-full"
+                            style={{ width: `${Math.min(100, Math.max(0, lang.percentage || 0))}%` }}
+                          />
+                        </div>
+                        <span className="text-[11px] font-mono text-slate-300 w-8 text-right">
+                          {lang.percentage || 0}%
+                        </span>
+                      </div>
+                    ),
+                  },
+                ]}
+              />
 
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="text"
-                        value={lang.level}
-                        placeholder="Nivel (e.g. B2, Nativo)"
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setCurrentData((prev) => {
-                            const list = [...prev.languages];
-                            list[idx] = { ...list[idx], level: val };
-                            return { ...prev, languages: list };
-                          });
-                        }}
-                        className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white"
-                      />
-                      <div className="flex items-center gap-1.5">
-                        <input
-                          type="number"
-                          min={0}
-                          max={100}
-                          value={lang.percentage}
-                          onChange={(e) => {
-                            const val = Number(e.target.value);
-                            setCurrentData((prev) => {
-                              const list = [...prev.languages];
-                              list[idx] = { ...list[idx], percentage: val };
-                              return { ...prev, languages: list };
-                            });
+              {/* Language Edit Modal */}
+              {editingLangIndex !== null && currentData.languages?.[editingLangIndex] && (() => {
+                const lang = currentData.languages[editingLangIndex];
+                const idx = editingLangIndex;
+                return (
+                  <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+                      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h3 className="font-bold text-white text-sm">Editar Idioma ({activeLang.toUpperCase()})</h3>
+                        <div className="flex items-center gap-2">
+                          <LanguageTabSelector size="sm" />
+                          <button
+                            onClick={() => setEditingLangIndex(null)}
+                            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div>
+                          <label className="block text-[11px] text-slate-400 mb-1">Idioma</label>
+                          <input
+                            type="text"
+                            value={lang.name}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setCurrentData((prev) => {
+                                const list = [...prev.languages];
+                                list[idx] = { ...list[idx], name: val };
+                                return { ...prev, languages: list };
+                              });
+                            }}
+                            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-[11px] text-slate-400 mb-1">Nivel</label>
+                            <input
+                              type="text"
+                              value={lang.level}
+                              placeholder="Ej: B2, Nativo"
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setCurrentData((prev) => {
+                                  const list = [...prev.languages];
+                                  list[idx] = { ...list[idx], level: val };
+                                  return { ...prev, languages: list };
+                                });
+                              }}
+                              className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] text-slate-400 mb-1">Porcentaje (%)</label>
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={lang.percentage}
+                              onChange={(e) => {
+                                const val = Number(e.target.value);
+                                setCurrentData((prev) => {
+                                  const list = [...prev.languages];
+                                  list[idx] = { ...list[idx], percentage: val };
+                                  return { ...prev, languages: list };
+                                });
+                              }}
+                              className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingLangIndex(null)}
+                          className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          disabled={saving}
+                          onClick={async () => {
+                            await handleSaveToFirestore();
+                            setEditingLangIndex(null);
                           }}
-                          className="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center"
-                        />
-                        <span className="text-xs text-slate-400">%</span>
+                          className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{saving ? "Guardando..." : "Guardar Idioma"}</span>
+                        </button>
                       </div>
                     </div>
                   </div>
-                ))}
-              </div>
+                );
+              })()}
             </div>
           )}
 
@@ -2522,8 +2869,381 @@ export default function AdminPage() {
               />
             </div>
           )}
+
+          {/* ========================================================= */}
+          {/* TAB: CLIENTS */}
+          {/* ========================================================= */}
+          {activeTab === "clients" && (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+                <div>
+                  <h2 className="text-2xl font-semibold tracking-tight text-zinc-50">Clientes</h2>
+                  <p className="text-sm text-zinc-400 mt-1">
+                    Empresas y clientes mostrados en la franja de logos y disponibles al editar proyectos.
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    const newClient = portfolioService.createClient();
+                    setDataEs((prev) => ({ ...prev, clients: [newClient, ...(prev.clients || [])] }));
+                    setDataEn((prev) => ({ ...prev, clients: [newClient, ...(prev.clients || [])] }));
+                    setEditingClientIndex(0);
+                  }}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-4 text-xs font-medium transition-colors cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Nuevo Cliente</span>
+                </button>
+              </div>
+
+              <AdminDataTable
+                items={currentData.clients || []}
+                keyExtractor={(client, idx) => String(client.id || idx)}
+                emptyMessage="No hay clientes registrados todavía."
+                onEdit={(_client, idx) => setEditingClientIndex(idx)}
+                onDelete={(client, idx) => {
+                  openConfirm({
+                    title: "¿Eliminar cliente?",
+                    description: "Se eliminará este cliente de la franja de logos.",
+                    detail: client.name || "Cliente",
+                    variant: "danger",
+                    confirmText: "Eliminar",
+                    onConfirm: async () => {
+                      const updated = portfolioService.deleteClient(client.id, { es: dataEs, en: dataEn });
+                      setDataEs(updated.es);
+                      setDataEn(updated.en);
+                      if (editingClientIndex === idx) setEditingClientIndex(null);
+                      closeConfirm();
+                      await handleSaveToFirestore(updated.es, updated.en);
+                    },
+                  });
+                }}
+                columns={[
+                  {
+                    key: "client",
+                    header: "Cliente",
+                    render: (client) => (
+                      <div className="flex items-center gap-3.5">
+                        <div className="relative w-12 h-10 rounded-md overflow-hidden bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 p-1.5">
+                          {client.logo ? (
+                            <img
+                              src={client.logo}
+                              alt=""
+                              className="max-w-full max-h-full object-contain"
+                            />
+                          ) : (
+                            <Building2 className="w-4 h-4 text-zinc-600" />
+                          )}
+                        </div>
+                        <span className="font-medium text-sm text-zinc-50">{client.name}</span>
+                      </div>
+                    ),
+                  },
+                  {
+                    key: "website",
+                    header: "Sitio web",
+                    render: (client) =>
+                      client.website ? (
+                        <a
+                          href={client.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-zinc-400 hover:text-zinc-100 hover:underline"
+                        >
+                          {client.website}
+                        </a>
+                      ) : (
+                        <span className="text-xs text-zinc-600">—</span>
+                      ),
+                  },
+                ]}
+              />
+
+              {/* Client Edit Modal */}
+              {editingClientIndex !== null && currentData.clients?.[editingClientIndex] && (() => {
+                const idx = editingClientIndex;
+                const client = currentData.clients[idx];
+                const updateClient = (field: keyof ClientItem, value: string) => {
+                  const apply = (prev: PortfolioData) => {
+                    const list = [...(prev.clients || [])];
+                    if (list[idx]) list[idx] = { ...list[idx], [field]: value };
+                    return { ...prev, clients: list };
+                  };
+                  setDataEs(apply);
+                  setDataEn(apply);
+                };
+                return (
+                  <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4">
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-lg max-w-md w-full p-6 space-y-4 shadow-2xl">
+                      <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                        <h3 className="font-semibold text-zinc-50 text-sm">Editar Cliente</h3>
+                        <button
+                          onClick={() => setEditingClientIndex(null)}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900 cursor-pointer"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="space-y-3.5">
+                        <div>
+                          <label className="block text-xs font-medium text-zinc-300 mb-1">Nombre</label>
+                          <input
+                            type="text"
+                            value={client.name}
+                            onChange={(e) => updateClient("name", e.target.value)}
+                            className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-medium text-zinc-300 mb-1">Logo</label>
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="file"
+                              ref={clientLogoInputRef}
+                              accept="image/*"
+                              className="hidden"
+                              onChange={async (e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                setUploadingImage(true);
+                                try {
+                                  const url = await storageService.uploadClientLogo(client.id, file);
+                                  updateClient("logo", url);
+                                } catch (err: any) {
+                                  openAlert({
+                                    title: "Error al subir logo",
+                                    message: err.message || "No se pudo subir el logo.",
+                                    variant: "error",
+                                  });
+                                } finally {
+                                  setUploadingImage(false);
+                                  e.target.value = "";
+                                }
+                              }}
+                            />
+                            <button
+                              type="button"
+                              disabled={uploadingImage}
+                              onClick={() => clientLogoInputRef.current?.click()}
+                              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-3 text-xs font-medium cursor-pointer disabled:opacity-50 shrink-0"
+                            >
+                              <Upload className="w-3.5 h-3.5" />
+                              <span>{uploadingImage ? "Subiendo..." : "Subir"}</span>
+                            </button>
+                            <input
+                              type="text"
+                              value={client.logo || ""}
+                              onChange={(e) => updateClient("logo", e.target.value)}
+                              placeholder="O pega URL del logo..."
+                              className="flex-1 min-w-0 h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100"
+                            />
+                          </div>
+                          {client.logo && (
+                            <div className="mt-2 h-16 rounded-md border border-zinc-800 bg-zinc-900/60 flex items-center justify-center p-2">
+                              <img src={client.logo} alt="" className="max-h-full max-w-full object-contain" />
+                            </div>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-medium text-zinc-300 mb-1">Sitio web (opcional)</label>
+                          <input
+                            type="text"
+                            value={client.website || ""}
+                            onChange={(e) => updateClient("website", e.target.value)}
+                            placeholder="https://..."
+                            className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-zinc-800 flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingClientIndex(null)}
+                          className="inline-flex h-9 items-center rounded-md border border-zinc-800 bg-zinc-950 px-4 text-xs font-medium text-zinc-200 hover:bg-zinc-900 cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          disabled={saving}
+                          onClick={async () => {
+                            await handleSaveToFirestore();
+                            setEditingClientIndex(null);
+                          }}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-4 text-xs font-medium cursor-pointer disabled:opacity-50"
+                        >
+                          <Save className="w-3.5 h-3.5" />
+                          <span>{saving ? "Guardando..." : "Guardar Cliente"}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
+          {/* Contextual footer bar ONLY for single-form tabs (Perfil y Habilidades) */}
+          {(activeTab === "personalData" || activeTab === "skills") && (
+            <div className="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => handleSaveToFirestore()}
+                disabled={saving}
+                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold shadow-md transition-all disabled:opacity-50 cursor-pointer"
+              >
+                {saving ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span>Guardando...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-3.5 h-3.5" />
+                    <span>
+                      {activeTab === "personalData" ? "Guardar Perfil" : "Guardar Habilidades"}
+                    </span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </main>
       </div>
+
+      {/* Quick-Create Client Dialog (opened from Project Modal) */}
+      {quickClientModal.isOpen && (
+        <div className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="bg-zinc-950 border border-zinc-800 rounded-lg max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+              <h3 className="font-semibold text-zinc-50 text-sm">Nuevo Cliente</h3>
+              <button
+                onClick={() => setQuickClientModal((prev) => ({ ...prev, isOpen: false }))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-medium text-zinc-300 mb-1">Nombre de la empresa / cliente</label>
+                <input
+                  type="text"
+                  autoFocus
+                  value={quickClientModal.name}
+                  onChange={(e) => setQuickClientModal((prev) => ({ ...prev, name: e.target.value }))}
+                  placeholder="Ej: Tecnoglass, Korintio..."
+                  className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-zinc-300 mb-1">Logo (opcional)</label>
+                <div className="flex gap-2">
+                  <input
+                    type="file"
+                    ref={quickClientLogoInputRef}
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploadingImage(true);
+                      try {
+                        const tempClient = portfolioService.createClient();
+                        const url = await storageService.uploadClientLogo(tempClient.id, file);
+                        setQuickClientModal((prev) => ({ ...prev, logo: url }));
+                      } catch (err: any) {
+                        openAlert({
+                          title: "Error al subir logo",
+                          message: err.message || "No se pudo subir el logo.",
+                          variant: "error",
+                        });
+                      } finally {
+                        setUploadingImage(false);
+                        e.target.value = "";
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    disabled={uploadingImage}
+                    onClick={() => quickClientLogoInputRef.current?.click()}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-3 text-xs font-medium cursor-pointer disabled:opacity-50 shrink-0"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploadingImage ? "Subiendo..." : "Subir"}</span>
+                  </button>
+                  <input
+                    type="text"
+                    value={quickClientModal.logo}
+                    onChange={(e) => setQuickClientModal((prev) => ({ ...prev, logo: e.target.value }))}
+                    placeholder="O pega URL del logo..."
+                    className="flex-1 min-w-0 h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100"
+                  />
+                </div>
+                {quickClientModal.logo && (
+                  <div className="mt-2 h-14 rounded-md border border-zinc-800 bg-zinc-900/60 flex items-center justify-center p-2">
+                    <img src={quickClientModal.logo} alt="" className="max-h-full max-w-full object-contain" />
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-zinc-300 mb-1">Sitio web (opcional)</label>
+                <input
+                  type="text"
+                  value={quickClientModal.website}
+                  onChange={(e) => setQuickClientModal((prev) => ({ ...prev, website: e.target.value }))}
+                  placeholder="https://..."
+                  className="w-full h-9 bg-zinc-900 border border-zinc-800 rounded-md px-3 text-xs text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-zinc-800 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setQuickClientModal((prev) => ({ ...prev, isOpen: false }))}
+                className="inline-flex h-9 items-center rounded-md border border-zinc-800 bg-zinc-950 px-4 text-xs font-medium text-zinc-200 hover:bg-zinc-900 cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={!quickClientModal.name.trim() || saving}
+                onClick={async () => {
+                  const name = quickClientModal.name.trim();
+                  if (!name) return;
+                  const newClient = portfolioService.createClient({
+                    name,
+                    logo: quickClientModal.logo.trim(),
+                    website: quickClientModal.website.trim(),
+                  });
+                  const nextEs = { ...dataEs, clients: [newClient, ...(dataEs.clients || [])] };
+                  const nextEn = { ...dataEn, clients: [newClient, ...(dataEn.clients || [])] };
+                  setDataEs(nextEs);
+                  setDataEn(nextEn);
+                  if (editingProjectIndex !== null) {
+                    updateProjectField(editingProjectIndex, "company", name);
+                  }
+                  setQuickClientModal({ isOpen: false, name: "", logo: "", website: "" });
+                  await handleSaveToFirestore(nextEs, nextEn);
+                }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-900 px-4 text-xs font-medium cursor-pointer disabled:opacity-50"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Crear y asignar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Dialogos Modales Propios del Administrador (Cero uso del navegador nativo) */}
       <AdminConfirmDialog

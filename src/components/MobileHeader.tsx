@@ -113,8 +113,7 @@ const MobileHeader: React.FC<MobileHeaderProps> = ({ name }) => {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center justify-between p-2 rounded-lg text-xs text-foreground hover:bg-accent transition-colors"
                     >
-                      <span className="truncate max-w-[200px]">{project.title}</span>
-                      <span className="text-[10px] font-mono text-muted-foreground">#{typeof project.id === "string" && project.id.length > 8 ? project.id.slice(0, 8) : project.id}</span>
+                      <span className="truncate max-w-[220px]">{project.title}</span>
                     </Link>
                   ))}
                   <div className="pt-2 border-t border-border/40">

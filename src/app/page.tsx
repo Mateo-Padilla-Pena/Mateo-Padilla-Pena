@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
+import ClientsStrip from "../components/ClientsStrip";
 import About from "../components/About";
 import Projects from "../components/Projects";
 import Experience from "../components/Experience";
@@ -28,6 +29,8 @@ const Portfolio = () => {
           role={data.personal.role}
           bio={data.personal.bio}
         />
+
+        <ClientsStrip clients={data.clients} />
 
         <About
           story={data.about?.story || data.personal?.story || data.personal?.bio || ""}

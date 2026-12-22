@@ -91,7 +91,7 @@ export const PeekingAvatar: React.FC = () => {
             <div className="relative w-full h-full">
               <img
                 src="/avatar-peeking.png"
-                alt="Mateo apoyado en el borde"
+                alt=""
                 className="w-full h-full object-contain pointer-events-none select-none"
               />
 

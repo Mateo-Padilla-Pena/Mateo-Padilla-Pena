@@ -556,29 +556,20 @@ export default function ProjectsPage() {
                     ))}
                   </div>
 
-                  {/* Enlaces externos */}
-                  <div className="flex items-center gap-3 pt-3 border-t border-border/40">
-                    <a
-                      href="https://github.com/Mateo-Padilla-Pena"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>{language === "es" ? "Código" : "Source"}</span>
-                    </a>
-                    {project.demo && project.demo !== "#" && (
+                  {/* Enlace externo si existe demo */}
+                  {project.demo && project.demo !== "#" && (
+                    <div className="flex items-center pt-3 border-t border-border/40">
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline transition-colors ml-auto"
                       >
-                        <span>Demo</span>
+                        <span>{language === "es" ? "Ver proyecto" : "Live Demo"}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

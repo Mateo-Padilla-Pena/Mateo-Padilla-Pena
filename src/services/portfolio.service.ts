@@ -10,6 +10,7 @@ import {
   CertificateItem,
   Course,
   Language,
+  ClientItem,
   SharedMediaData,
 } from "@/types/portfolio";
 import { synchronizeBilingualMedia } from "./mediaSync.service";
@@ -171,6 +172,8 @@ export class PortfolioService {
       id,
       title: initial?.es?.title || "Nuevo Proyecto",
       sector: initial?.es?.sector || "Tecnología & SaaS",
+      ownership: initial?.es?.ownership || "own",
+      company: initial?.es?.company || "",
       description: initial?.es?.description || "Descripción detallada del proyecto y retos técnicos resueltos...",
       impact: initial?.es?.impact || "Métrica cuantificable o impacto en negocio",
       tech: initial?.es?.tech || ["TypeScript", "React", "Next.js"],
@@ -184,6 +187,8 @@ export class PortfolioService {
       id,
       title: initial?.en?.title || "New Project",
       sector: initial?.en?.sector || "Tech & SaaS",
+      ownership: initial?.en?.ownership || "own",
+      company: initial?.en?.company || "",
       description: initial?.en?.description || "Detailed description of architectural implementation and business solutions...",
       impact: initial?.en?.impact || "Measurable performance or business outcome",
       tech: initial?.en?.tech || ["TypeScript", "React", "Next.js"],
@@ -430,6 +435,31 @@ export class PortfolioService {
       en: {
         ...current.en,
         languages: (current.en.languages || []).filter((l) => l.id !== langId),
+      },
+    };
+  }
+
+  createClient(initial?: Partial<ClientItem>): ClientItem {
+    return {
+      id: generateUlid(),
+      name: initial?.name || "Nuevo Cliente",
+      logo: initial?.logo || "",
+      website: initial?.website || "",
+    };
+  }
+
+  deleteClient(
+    clientId: string,
+    current: { es: PortfolioData; en: PortfolioData }
+  ): { es: PortfolioData; en: PortfolioData } {
+    return {
+      es: {
+        ...current.es,
+        clients: (current.es.clients || []).filter((c) => c.id !== clientId),
+      },
+      en: {
+        ...current.en,
+        clients: (current.en.clients || []).filter((c) => c.id !== clientId),
       },
     };
   }

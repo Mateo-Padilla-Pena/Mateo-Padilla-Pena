@@ -163,12 +163,6 @@ export const ProjectImageSlider: React.FC<ProjectImageSliderProps> = ({
             </span>
           )}
 
-          {projectId && (
-            <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-card/90 dark:bg-card/85 backdrop-blur-md text-foreground border border-border/70 shadow-sm pointer-events-none" title={`ID: ${projectId}`}>
-              #{typeof projectId === "string" && projectId.length > 8 ? projectId.slice(0, 8) : projectId}
-            </span>
-          )}
-
           <button
             type="button"
             onClick={(e) => {

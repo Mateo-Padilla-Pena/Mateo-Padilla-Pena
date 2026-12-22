@@ -82,15 +82,15 @@ export default function ProjectsDropdown() {
 
             {/* Lista de proyectos */}
             <div className="py-1.5 space-y-1 max-h-[360px] overflow-y-auto">
-              {projects.map((project) => (
+              {projects.map((project, idx) => (
                 <Link
                   key={project.id}
                   href={`/projects#project-${project.id}`}
                   onClick={() => setIsOpen(false)}
                   className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-accent/50 transition-colors text-left"
                 >
-                  <div className="w-9 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-mono text-[10px] font-bold shrink-0 mt-0.5 group-hover:scale-105 transition-transform" title={`ID: ${project.id}`}>
-                    #{typeof project.id === "string" && project.id.length > 6 ? project.id.slice(0, 6) : project.id}
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-mono text-[11px] font-bold shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    {String(idx + 1).padStart(2, "0")}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1 mb-0.5">

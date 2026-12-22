@@ -80,7 +80,7 @@ export const InteractiveAvatar: React.FC<InteractiveAvatarProps> = ({
       <div className={`relative inline-flex items-center justify-center select-none ${className}`}>
         <img
           src="/avatar.jpg"
-          alt="Avatar Mateo"
+          alt=""
           className="w-full h-full rounded-lg object-cover border border-primary/25 shadow-xs"
         />
       </div>
@@ -97,7 +97,7 @@ export const InteractiveAvatar: React.FC<InteractiveAvatarProps> = ({
         {/* Imagen base con cuencas oculares blancas limpias */}
         <img
           src="/avatar-base.png"
-          alt="Avatar Mateo"
+          alt=""
           className="w-full h-full object-cover pointer-events-none select-none"
         />
 

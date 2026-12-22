@@ -43,6 +43,8 @@ export interface Project {
   title: string;
   description: string;
   sector?: string;
+  ownership?: "own" | "third_party";
+  company?: string;
   tech: string[];
   image: string;
   coverImage?: string;
@@ -123,6 +125,13 @@ export interface SharedMediaData {
   profilePhoto?: string;
 }
 
+export interface ClientItem {
+  id: string;
+  name: string;
+  logo?: string;
+  website?: string;
+}
+
 export interface PortfolioData {
   personal: PersonalData;
   about: About;
@@ -132,5 +141,6 @@ export interface PortfolioData {
   certifications: (string | CertificateItem)[];
   courses: Course[];
   languages: Language[];
+  clients?: ClientItem[];
   references?: Reference[];
 }
